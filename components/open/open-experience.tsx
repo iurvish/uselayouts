@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
+import { CoffeeButton } from "@/components/browse/coffee-button";
 import { LineNav } from "@/components/line-nav";
 import { OpenActions } from "@/components/open/open-actions";
 import { OpenPanelProvider, useOpenPanel } from "@/components/open/open-panel-context";
@@ -520,6 +521,13 @@ function OpenExperienceShell({
         )}
 
         {children}
+
+        {/* Sits above the install bar until the screen is wide enough for both. */}
+        {stage ? null : (
+          <div className="absolute right-[18px] bottom-20 z-20 xl:bottom-[18px]">
+            <CoffeeButton />
+          </div>
+        )}
       </div>
     </div>
   );

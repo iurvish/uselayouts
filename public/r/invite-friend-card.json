@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "invite-friend-card",
   "title": "Invite Friend Card",
-  "description": "A invite friend card layout for browsing items with fluid motion.",
+  "description": "A React invite form that collects a name and email in two steps, completes common email domains and confirms the send.",
   "dependencies": [
     "clsx",
     "framer-motion",

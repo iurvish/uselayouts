@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "wheel-date-picker",
   "title": "Wheel Date Picker",
-  "description": "A wheel date picker layout for browsing items with fluid motion.",
+  "description": "A React wheel date picker with draggable month, day and year columns, momentum, detents and keyboard support.",
   "dependencies": [
     "clsx",
     "motion",

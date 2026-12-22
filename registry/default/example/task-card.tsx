@@ -359,50 +359,12 @@ export default function TaskCard({
                   </motion.span>
                 </div>
 
-                {/* Checklist with a spine that fills in as tasks are finished */}
-                <ul className="space-y-3 py-1 pl-5">
+                {/* Checklist */}
+                <ul className="space-y-3 py-1">
                   {tasks.map((task, i) => {
                     const done = Boolean(task.done);
-                    const isLast = i === tasks.length - 1;
-                    const lineTop = i === 0 ? -4 : -12; // reach up into the gap above the row
-                    const lineAboveLit = done && (i === 0 || Boolean(tasks[i - 1].done));
-                    const lineBelowLit = done && !isLast && Boolean(tasks[i + 1].done);
-
                     return (
                       <li key={i} className="relative">
-                        {/* Grey spine */}
-                        <span
-                          aria-hidden
-                          className="absolute -left-[2px] w-px bg-border"
-                          style={{ top: lineTop, bottom: isLast ? "50%" : 0 }}
-                        />
-                        {/* Dark trail, above and below this row */}
-                        <motion.span
-                          aria-hidden
-                          className="absolute -left-[2px] w-px origin-top bg-primary"
-                          style={{ top: lineTop, bottom: "50%" }}
-                          initial={false}
-                          animate={{ scaleY: lineAboveLit ? 1 : 0 }}
-                          transition={{ duration: 0.3, ease: easeOut }}
-                        />
-                        {!isLast && (
-                          <motion.span
-                            aria-hidden
-                            className="absolute -left-[2px] bottom-0 top-1/2 w-px origin-top bg-primary"
-                            initial={false}
-                            animate={{ scaleY: lineBelowLit ? 1 : 0 }}
-                            transition={{ duration: 0.3, ease: easeOut }}
-                          />
-                        )}
-                        {/* Branch hook */}
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "absolute -left-[2px] top-1/2 size-4 -translate-y-1/2 rounded-bl-lg border-b border-l transition-colors",
-                            done ? "border-primary" : "border-border"
-                          )}
-                        />
-
                         <button
                           type="button"
                           role="checkbox"

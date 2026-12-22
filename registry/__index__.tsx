@@ -60,6 +60,24 @@ export const Index: Record<string, any> = {
     categories: undefined,
     meta: undefined,
   },
+  "alert-drawer": {
+    name: "alert-drawer",
+    description: "An animated React confirmation drawer where the Continue button morphs into the dialog as the card slides up.",
+    type: "registry:component",
+    registryDependencies: undefined,
+    files: [{
+      path: "registry/default/example/alert-drawer.tsx",
+      type: "registry:component",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/example/alert-drawer.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "alert-drawer"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
   "analog-stick": {
     name: "analog-stick",
     description: "A metallic stick that tilts into the press. Hover a quadrant and the cap leans, the shadow shifts, and the matching arrow goes amber.",
@@ -98,7 +116,7 @@ export const Index: Record<string, any> = {
   },
   "app-profile": {
     name: "app-profile",
-    description: "A app block with smooth motion for social proof.",
+    description: "An animated React profile card that grows from a small pill into a greeting, a bio and a row of social links.",
     type: "registry:component",
     registryDependencies: undefined,
     files: [{
@@ -210,7 +228,7 @@ export const Index: Record<string, any> = {
   },
   "card-wallet": {
     name: "card-wallet",
-    description: "A leather card wallet layout for browsing items with fluid motion.",
+    description: "An animated React wallet where you drag a card out of a leather sleeve and reveal its details with a Face ID style unlock.",
     type: "registry:component",
     registryDependencies: undefined,
     files: [{
@@ -556,7 +574,7 @@ export const Index: Record<string, any> = {
   },
   "floating-capsule-dock": {
     name: "floating-capsule-dock",
-    description: "A floating capsule dock control with clear active states and motion.",
+    description: "A floating React dock with a gliding hover highlight, a tooltip that morphs between items and keyboard shortcuts.",
     type: "registry:component",
     registryDependencies: undefined,
     files: [{
@@ -662,6 +680,24 @@ export const Index: Record<string, any> = {
     categories: undefined,
     meta: undefined,
   },
+  "graph-slider": {
+    name: "graph-slider",
+    description: "An animated React chart slider with a dot that follows the line as you scrub, showing the time at every point.",
+    type: "registry:component",
+    registryDependencies: undefined,
+    files: [{
+      path: "registry/default/example/graph-slider.tsx",
+      type: "registry:component",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/example/graph-slider.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "graph-slider"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
   "holographic-referral-card": {
     name: "holographic-referral-card",
     description: "A dark invite card that tilts in 3D with the pointer. A holographic glow follows. Touch stays still. Tab for a quiet glow.",
@@ -718,7 +754,7 @@ export const Index: Record<string, any> = {
   },
   "invite-friend-card": {
     name: "invite-friend-card",
-    description: "A invite friend card layout for browsing items with fluid motion.",
+    description: "A React invite form that collects a name and email in two steps, completes common email domains and confirms the send.",
     type: "registry:component",
     registryDependencies: undefined,
     files: [{
@@ -1220,7 +1256,7 @@ export const Index: Record<string, any> = {
   },
   "stretchy-button": {
     name: "stretchy-button",
-    description: "A stretchy button control with clear active states and motion.",
+    description: "An elastic React button that stretches like rubber as you drag it and snaps back with spring physics.",
     type: "registry:component",
     registryDependencies: undefined,
     files: [{
@@ -1231,6 +1267,24 @@ export const Index: Record<string, any> = {
     component: React.lazy(async () => {
       const mod = await import("@/registry/default/example/stretchy-button.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "stretchy-button"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "swipe-to-favorite": {
+    name: "swipe-to-favorite",
+    description: "A React swipe gesture for list rows that reveals a star behind the row and pops a favorite badge on the icon.",
+    type: "registry:component",
+    registryDependencies: undefined,
+    files: [{
+      path: "registry/default/example/swipe-to-favorite.tsx",
+      type: "registry:component",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/example/swipe-to-favorite.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "swipe-to-favorite"
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
@@ -1256,7 +1310,7 @@ export const Index: Record<string, any> = {
   },
   "task-card": {
     name: "task-card",
-    description: "A task card block with smooth motion for social proof.",
+    description: "An animated React task card that expands into a checklist with a segmented progress bar, priority and status menus.",
     type: "registry:component",
     registryDependencies: undefined,
     files: [{
@@ -1285,6 +1339,24 @@ export const Index: Record<string, any> = {
     component: React.lazy(async () => {
       const mod = await import("@/registry/default/demo/theme-toggle-demo.tsx")
       const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "theme-toggle"
+      return { default: mod.default || mod[exportName] }
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
+  "transaction-status": {
+    name: "transaction-status",
+    description: "An animated React status pill that morphs from Analyzing Transaction to Transaction Safe, with a sliding word and a spinner.",
+    type: "registry:component",
+    registryDependencies: undefined,
+    files: [{
+      path: "registry/default/example/transaction-status.tsx",
+      type: "registry:component",
+      target: ""
+    }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/example/transaction-status.tsx")
+      const exportName = Object.keys(mod).find(key => typeof mod[key] === 'function' || typeof mod[key] === 'object') || "transaction-status"
       return { default: mod.default || mod[exportName] }
     }),
     categories: undefined,
@@ -1328,7 +1400,7 @@ export const Index: Record<string, any> = {
   },
   "wheel-date-picker": {
     name: "wheel-date-picker",
-    description: "A wheel date picker layout for browsing items with fluid motion.",
+    description: "A React wheel date picker with draggable month, day and year columns, momentum, detents and keyboard support.",
     type: "registry:component",
     registryDependencies: undefined,
     files: [{

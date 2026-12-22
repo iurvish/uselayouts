@@ -1,0 +1,27 @@
+{
+  "dialConfig": {
+    "previewPadding": [
+      24,
+      0,
+      96,
+      4
+    ],
+    "spring": {
+      "type": "spring",
+      "visualDuration": 0.35,
+      "bounce": 0.2
+    }
+  },
+  "disabled": [],
+  "updatedAt": "2026-12-22T19:44:50.323Z",
+  "tags": [
+    "chart",
+    "graph",
+    "slider",
+    "scrubber",
+    "data visualization",
+    "svg"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/graph-slider/poster-63bc8045aa.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/graph-slider/video-2d04541320.mp4"
+}

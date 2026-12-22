@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stretchy-button",
   "title": "Stretchy Button",
-  "description": "A stretchy button control with clear active states and motion.",
+  "description": "An elastic React button that stretches like rubber as you drag it and snaps back with spring physics.",
   "dependencies": [
     "clsx",
     "motion",

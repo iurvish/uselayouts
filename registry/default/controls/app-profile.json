@@ -19,7 +19,7 @@
     ]
   },
   "disabled": [],
-  "updatedAt": "2026-10-09T05:30:46.108Z",
+  "updatedAt": "2026-12-22T19:45:05.228Z",
   "previewBackground": {
     "light": "hsl(0 0% 100%)",
     "dark": "#ffffff"
@@ -30,5 +30,14 @@
   "hintHeading": "",
   "hintDescription": "",
   "hintHideOnScroll": false,
-  "tags": []
+  "tags": [
+    "profile",
+    "avatar",
+    "social links",
+    "pill",
+    "portfolio",
+    "morph"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/app-profile/poster-836a16a487.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/app-profile/video-092cb5522b.mp4"
 }

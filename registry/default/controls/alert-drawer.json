@@ -1,0 +1,33 @@
+{
+  "dialConfig": {
+    "previewPadding": [
+      24,
+      0,
+      96,
+      4
+    ],
+    "spring": {
+      "type": "spring",
+      "visualDuration": 0.35,
+      "bounce": 0.2
+    },
+    "duration": [
+      0.3,
+      0.05,
+      2,
+      0.05
+    ]
+  },
+  "disabled": [],
+  "updatedAt": "2026-12-22T19:44:57.283Z",
+  "tags": [
+    "dialog",
+    "drawer",
+    "modal",
+    "alert",
+    "confirmation",
+    "morph"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/alert-drawer/poster-ed6a65e5d1.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/alert-drawer/video-9bb2375dce.mp4"
+}

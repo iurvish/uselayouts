@@ -1,7 +1,9 @@
 ---
 title: Invite Friend Card
-description: A invite friend card layout for browsing items with fluid motion.
+description: A React invite form that collects a name and email in two steps, completes common email domains and confirms the send.
 ---
+
+Invite Friend Card breaks an invitation into two short questions. Answered fields fold into a stack and the card confirms once the invite is sent.
 
 ## Usage
 
@@ -15,7 +17,11 @@ export default function Example() {
 
 ## Features
 
-- Spatial motion that feels physical, not decorative
-- Works with images, cards, or mixed media tiles
-- Motion-powered interactions that stay under 300ms feel
-- Where to use: Featured work, product showcases, and marketing heroes
+- Two step flow with inline validation
+- Email domain completion you accept with Tab
+- Copy or share an invite link
+- onSendInvite callback for your own backend
+
+## Where to use it
+
+Referral programs, team invites and waitlists.

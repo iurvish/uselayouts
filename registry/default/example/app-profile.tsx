@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, MotionConfig, AnimatePresence, Transition, useMotionValue, useSpring } from 'framer-motion';
+import { motion, MotionConfig, Transition, useMotionValue, useSpring } from 'framer-motion';
 import { Plus, User, Share2, ArrowLeft } from 'lucide-react';
 
 /* ───────────────────────────── Avatar ───────────────────────────── */
@@ -169,17 +169,7 @@ export const DynamicProfilePill: React.FC<ProfilePillProps> = ({
   },
 }) => {
   const [mode, setMode] = useState<PillMode>('collapsed');
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [time, setTime] = useState(() => formatTime());
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => setHovered(null), [mode]);
-
-  // Live local time (IST) for the caption
-  useEffect(() => {
-    const id = setInterval(() => setTime(formatTime()), 10_000);
-    return () => clearInterval(id);
-  }, []);
 
   // Pill drifts a few pixels toward the cursor — slow and heavy
   const driftX = useSpring(useMotionValue(0), { stiffness: 30, damping: 18, mass: 1.4 });
@@ -246,28 +236,6 @@ export const DynamicProfilePill: React.FC<ProfilePillProps> = ({
 
   const words = bio.split(' ');
 
-  // One quiet line under the pill that changes with each state
-  const caption: { key: string; node: React.ReactNode } =
-    mode === 'collapsed'
-      ? { key: 'hint', node: 'tap to say hi' }
-      : mode === 'preview'
-        ? {
-            key: 'time',
-            node: (
-              <span className="flex items-center gap-2">
-                <motion.span
-                  className="w-1.5 h-1.5 rounded-full bg-[#27c93f]"
-                  animate={{ opacity: [1, 0.3, 1] }}
-                  transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                />
-                available · {time} IST
-              </span>
-            ),
-          }
-        : mode === 'share'
-          ? { key: hovered ?? 'find', node: hovered ? hovered.toLowerCase() : 'find me on' }
-          : { key: 'back', node: 'tap card to go back' };
-
   return (
     <motion.div
       ref={containerRef}
@@ -277,16 +245,10 @@ export const DynamicProfilePill: React.FC<ProfilePillProps> = ({
       <motion.div
         layout
         transition={shellTransition}
-        className="relative bg-black text-white ring-1 ring-white/[0.06] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.35),0_4px_14px_rgba(0,0,0,0.10)] overflow-hidden"
-        style={{ borderRadius: mode === 'bio' ? 28 : 9999 }}
+        className="relative bg-black text-white overflow-hidden"
+        // Both in px: the collapsed pill is 62px tall, so 31 is a full round.
+        style={{ borderRadius: mode === 'bio' ? 28 : 31 }}
       >
-        {/* Faint light that sweeps across now and then */}
-        <motion.span
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent skew-x-[-20deg]"
-          animate={{ x: ['0%', '400%'] }}
-          transition={{ duration: 3.2, ease: 'easeInOut', repeat: Infinity, repeatDelay: 6 }}
-        />
         {/* 1. COLLAPSED PILL */}
         {mode === 'collapsed' && (
           <motion.div
@@ -311,13 +273,6 @@ export const DynamicProfilePill: React.FC<ProfilePillProps> = ({
               className="relative w-[46px] h-[46px] rounded-full bg-[#27c93f] flex items-center justify-center text-white focus:outline-none cursor-pointer"
               aria-label="Expand profile"
             >
-              {/* Slow breathing ring */}
-              <motion.span
-                aria-hidden
-                className="absolute inset-0 rounded-full bg-[#27c93f]"
-                animate={{ scale: [1, 1.35], opacity: [0.45, 0] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeOut', repeatDelay: 0.8 }}
-              />
               <motion.span
                 className="relative flex"
                 variants={{ hover: { rotate: 90 } }}
@@ -423,8 +378,6 @@ export const DynamicProfilePill: React.FC<ProfilePillProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   {...rise(0.18 + i * 0.07)}
-                  onHoverStart={() => setHovered(item.name)}
-                  onHoverEnd={() => setHovered(null)}
                   whileHover={{ y: -2, scale: 1.12, transition: { duration: 0.35, ease: softEase } }}
                   whileTap={{ scale: 0.9 }}
                   className="p-1 text-white opacity-80 hover:opacity-100 focus:outline-none flex items-center justify-center"
@@ -461,54 +414,16 @@ export const DynamicProfilePill: React.FC<ProfilePillProps> = ({
         )}
       </motion.div>
 
-      {/* Caption under the pill */}
-      <div className="absolute top-full mt-5 h-4 flex justify-center pointer-events-none">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={caption.key}
-            initial={{ opacity: 0, y: 4, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -4, filter: 'blur(4px)' }}
-            transition={{ duration: 0.45, ease: softEase }}
-            className="font-['JetBrains_Mono',ui-monospace,monospace] text-[11px] tracking-[0.08em] text-black/40 whitespace-nowrap"
-          >
-            {caption.node}
-          </motion.p>
-        </AnimatePresence>
-      </div>
     </motion.div>
   );
 };
-
-function formatTime() {
-  return new Intl.DateTimeFormat('en-GB', {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Asia/Kolkata',
-  }).format(new Date());
-}
 
 /* ─────────────────────────────── Page ─────────────────────────────── */
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="relative min-h-screen w-full overflow-hidden bg-[#f4f4f4] flex items-center justify-center p-4 selection:bg-black selection:text-white">
-        {/* Graph-paper dot grid that fades out toward the edges */}
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(0,0,0,0.13) 1px, transparent 1px)',
-            backgroundSize: '22px 22px',
-            maskImage: 'radial-gradient(ellipse 55% 50% at 50% 50%, black 10%, transparent 75%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 55% 50% at 50% 50%, black 10%, transparent 75%)',
-          }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 2, ease: 'easeOut' }}
-        />
-
+      <main className="relative min-h-screen w-full overflow-hidden bg-[#f4f4f5] flex items-center justify-center p-4 selection:bg-black selection:text-white">
         {/* Pill enters slowly on first load */}
         <motion.div
           className="relative"

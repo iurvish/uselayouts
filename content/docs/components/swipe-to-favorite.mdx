@@ -1,0 +1,31 @@
+---
+title: Swipe to Favorite
+description: A React swipe gesture for list rows that reveals a star behind the row and pops a favorite badge on the icon.
+---
+
+Swipe to Favorite adds a touch-friendly shortcut to any list. Drag a row to the right to uncover the star, let go and a badge confirms it.
+
+## Usage
+
+```tsx
+import SwipeToFavorite from "@/components/swipe-to-favorite";
+
+export default function Example() {
+  return <SwipeToFavorite />;
+}
+```
+
+## Features
+
+- Drag gesture that follows the finger and springs back
+- The star stays in place while the row slides off it
+- Press Enter on a focused row to favorite it
+- Demo data with a simulated live price
+
+## Where to use it
+
+Token lists, inboxes, watchlists and playlists.
+
+## Credits
+
+Inspired by the swipe detail on family.co, shared by Lochie Axon.

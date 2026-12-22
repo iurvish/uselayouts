@@ -394,7 +394,7 @@ export const FloatingCapsuleDock: React.FC<FloatingCapsuleDockProps> = ({
                     layout
                     transition={morph}
                     style={{ borderRadius: 16 }}
-                    className="relative shrink-0 overflow-hidden bg-[#18181b] border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.5)] whitespace-nowrap"
+                    className="relative shrink-0 overflow-hidden bg-[#18181b] border border-white/10 whitespace-nowrap"
                   >
                     <AnimatePresence mode="popLayout" initial={false} custom={hover.dir}>
                       <motion.div

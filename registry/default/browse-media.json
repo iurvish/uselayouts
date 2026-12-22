@@ -254,5 +254,49 @@
   "gooey-navbar": {
     "posterUrl": "https://cdn.uselayouts.com/components/gooey-navbar/poster-a23f8deef0.avif",
     "videoUrl": "https://cdn.uselayouts.com/components/gooey-navbar/video-32facfe716.mp4"
+  },
+  "graph-slider": {
+    "posterUrl": "https://cdn.uselayouts.com/components/graph-slider/poster-63bc8045aa.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/graph-slider/video-2d04541320.mp4"
+  },
+  "transaction-status": {
+    "posterUrl": "https://cdn.uselayouts.com/components/transaction-status/poster-21fa31faa7.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/transaction-status/video-cc1aab189c.mp4"
+  },
+  "alert-drawer": {
+    "posterUrl": "https://cdn.uselayouts.com/components/alert-drawer/poster-ed6a65e5d1.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/alert-drawer/video-9bb2375dce.mp4"
+  },
+  "swipe-to-favorite": {
+    "posterUrl": "https://cdn.uselayouts.com/components/swipe-to-favorite/poster-c2bb010e88.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/swipe-to-favorite/video-ccd231b0d1.mp4"
+  },
+  "app-profile": {
+    "posterUrl": "https://cdn.uselayouts.com/components/app-profile/poster-836a16a487.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/app-profile/video-092cb5522b.mp4"
+  },
+  "card-wallet": {
+    "posterUrl": "https://cdn.uselayouts.com/components/card-wallet/poster-904d46d8ad.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/card-wallet/video-02ee86597c.mp4"
+  },
+  "floating-capsule-dock": {
+    "posterUrl": "https://cdn.uselayouts.com/components/floating-capsule-dock/poster-7224bdb9ca.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/floating-capsule-dock/video-2908d10b2d.mp4"
+  },
+  "invite-friend-card": {
+    "posterUrl": "https://cdn.uselayouts.com/components/invite-friend-card/poster-d82cc8fd71.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/invite-friend-card/video-1abce0a5c0.mp4"
+  },
+  "task-card": {
+    "posterUrl": "https://cdn.uselayouts.com/components/task-card/poster-1b4896b2db.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/task-card/video-cc36796b07.mp4"
+  },
+  "stretchy-button": {
+    "posterUrl": "https://cdn.uselayouts.com/components/stretchy-button/poster-c187725d42.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/stretchy-button/video-701b278471.mp4"
+  },
+  "wheel-date-picker": {
+    "posterUrl": "https://cdn.uselayouts.com/components/wheel-date-picker/poster-ba9d4caace.avif",
+    "videoUrl": "https://cdn.uselayouts.com/components/wheel-date-picker/video-c67a7c37e4.mp4"
   }
 }

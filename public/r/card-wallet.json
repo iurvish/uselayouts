@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "card-wallet",
   "title": "Card Wallet",
-  "description": "A leather card wallet layout for browsing items with fluid motion.",
+  "description": "An animated React wallet where you drag a card out of a leather sleeve and reveal its details with a Face ID style unlock.",
   "dependencies": [
     "clsx",
     "framer-motion",

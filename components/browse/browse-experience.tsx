@@ -18,7 +18,7 @@ export function BrowseExperience({
   items: BrowseItem[];
   stars?: number | null;
 }) {
-  const [viewMode, setViewMode] = React.useState<ViewMode>("canvas");
+  const [viewMode, setViewMode] = React.useState<ViewMode>("grid");
   const [query, setQuery] = React.useState("");
   const [paused, setPaused] = React.useState(false);
   const quality = useRenderQuality();

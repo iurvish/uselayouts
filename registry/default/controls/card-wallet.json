@@ -19,7 +19,7 @@
     ]
   },
   "disabled": [],
-  "updatedAt": "2026-10-09T05:27:36.017Z",
+  "updatedAt": "2026-12-22T19:45:09.767Z",
   "previewBackground": {
     "light": "hsl(0 0% 100%)",
     "dark": "#ffffff"
@@ -30,5 +30,14 @@
   "hintHeading": "",
   "hintDescription": "",
   "hintHideOnScroll": false,
-  "tags": []
+  "tags": [
+    "wallet",
+    "cards",
+    "fintech",
+    "drag",
+    "payment",
+    "face id"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/card-wallet/poster-904d46d8ad.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/card-wallet/video-02ee86597c.mp4"
 }

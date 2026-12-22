@@ -55,6 +55,21 @@
       ]
     },
     {
+      "name": "alert-drawer",
+      "type": "registry:component",
+      "title": "Alert Drawer",
+      "description": "An animated React confirmation drawer where the Continue button morphs into the dialog as the card slides up.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/alert-drawer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analog-stick",
       "type": "registry:component",
       "title": "Analog Stick",
@@ -93,7 +108,7 @@
       "name": "app-profile",
       "type": "registry:component",
       "title": "App Profile",
-      "description": "A app block with smooth motion for social proof.",
+      "description": "An animated React profile card that grows from a small pill into a greeting, a bio and a row of social links.",
       "dependencies": [
         "clsx",
         "framer-motion",
@@ -212,7 +227,7 @@
       "name": "card-wallet",
       "type": "registry:component",
       "title": "Card Wallet",
-      "description": "A leather card wallet layout for browsing items with fluid motion.",
+      "description": "An animated React wallet where you drag a card out of a leather sleeve and reveal its details with a Face ID style unlock.",
       "dependencies": [
         "clsx",
         "framer-motion",
@@ -568,7 +583,7 @@
       "name": "floating-capsule-dock",
       "type": "registry:component",
       "title": "Floating Capsule Dock",
-      "description": "A floating capsule dock control with clear active states and motion.",
+      "description": "A floating React dock with a gliding hover highlight, a tooltip that morphs between items and keyboard shortcuts.",
       "dependencies": [
         "clsx",
         "framer-motion",
@@ -667,6 +682,19 @@
       ]
     },
     {
+      "name": "graph-slider",
+      "type": "registry:component",
+      "title": "Graph Slider",
+      "description": "An animated React chart slider with a dot that follows the line as you scrub, showing the time at every point.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/example/graph-slider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "holographic-referral-card",
       "type": "registry:component",
       "title": "Holographic Referral Card",
@@ -726,7 +754,7 @@
       "name": "invite-friend-card",
       "type": "registry:component",
       "title": "Invite Friend Card",
-      "description": "A invite friend card layout for browsing items with fluid motion.",
+      "description": "A React invite form that collects a name and email in two steps, completes common email domains and confirms the send.",
       "dependencies": [
         "clsx",
         "framer-motion",
@@ -1243,7 +1271,7 @@
       "name": "stretchy-button",
       "type": "registry:component",
       "title": "Stretchy Button",
-      "description": "A stretchy button control with clear active states and motion.",
+      "description": "An elastic React button that stretches like rubber as you drag it and snaps back with spring physics.",
       "dependencies": [
         "clsx",
         "motion",
@@ -1253,6 +1281,21 @@
       "files": [
         {
           "path": "registry/default/example/stretchy-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "swipe-to-favorite",
+      "type": "registry:component",
+      "title": "Swipe to Favorite",
+      "description": "A React swipe gesture for list rows that reveals a star behind the row and pops a favorite badge on the icon.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/swipe-to-favorite.tsx",
           "type": "registry:component"
         }
       ]
@@ -1276,7 +1319,7 @@
       "name": "task-card",
       "type": "registry:component",
       "title": "Task Card",
-      "description": "A task card block with smooth motion for social proof.",
+      "description": "An animated React task card that expands into a checklist with a segmented progress bar, priority and status menus.",
       "dependencies": [
         "clsx",
         "lucide-react",
@@ -1303,6 +1346,21 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "name": "transaction-status",
+      "type": "registry:component",
+      "title": "Transaction Status",
+      "description": "An animated React status pill that morphs from Analyzing Transaction to Transaction Safe, with a sliding word and a spinner.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/transaction-status.tsx",
+          "type": "registry:component"
+        }
+      ]
     },
     {
       "name": "vertical-tabs",
@@ -1345,7 +1403,7 @@
       "name": "wheel-date-picker",
       "type": "registry:component",
       "title": "Wheel Date Picker",
-      "description": "A wheel date picker layout for browsing items with fluid motion.",
+      "description": "A React wheel date picker with draggable month, day and year columns, momentum, detents and keyboard support.",
       "dependencies": [
         "clsx",
         "motion",

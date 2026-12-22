@@ -2,7 +2,7 @@ import { clampHintTop, getComponent, listComponents } from "@/lib/admin/componen
 import { toPascal } from "@/lib/admin/slug";
 import { browseItems } from "@/lib/browse/items";
 import { highlightCode } from "@/lib/open/highlight";
-import { isNewComponent } from "@/lib/open/new-components";
+import { isNewComponent, latestRank } from "@/lib/open/new-components";
 import { extractUsageSnippet } from "@/lib/open/mdx-extract";
 import {
   cliInstallCommand,
@@ -105,7 +105,9 @@ export async function getOpenNavItems(): Promise<OpenNavItem[]> {
             tags: item.tags,
           };
         });
-  return mapped.sort((a, b) => a.title.localeCompare(b.title));
+  return mapped.sort(
+    (a, b) => latestRank(a.slug) - latestRank(b.slug) || a.title.localeCompare(b.title),
+  );
 }
 
 export async function getOpenComponent(slug: string): Promise<OpenComponentData | null> {

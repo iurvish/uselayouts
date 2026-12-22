@@ -1,7 +1,7 @@
 {
   "dialConfig": {},
   "disabled": [],
-  "updatedAt": "2026-10-03T16:52:54.802Z",
+  "updatedAt": "2026-12-22T19:45:28.098Z",
   "previewBackground": {
     "light": "hsl(0 0% 100%)",
     "dark": "hsl(225 7% 11%)"
@@ -12,5 +12,14 @@
   "hintHeading": "",
   "hintDescription": "",
   "hintHideOnScroll": false,
-  "tags": []
+  "tags": [
+    "date picker",
+    "wheel",
+    "picker",
+    "form",
+    "mobile",
+    "input"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/wheel-date-picker/poster-ba9d4caace.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/wheel-date-picker/video-c67a7c37e4.mp4"
 }
