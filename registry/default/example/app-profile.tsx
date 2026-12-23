@@ -245,7 +245,7 @@ export const DynamicProfilePill: React.FC<ProfilePillProps> = ({
       <motion.div
         layout
         transition={shellTransition}
-        className="relative bg-black text-white overflow-hidden"
+        className="relative bg-black text-white overflow-hidden dark:shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_16px_40px_-12px_rgba(0,0,0,0.6)]"
         // Both in px: the collapsed pill is 62px tall, so 31 is a full round.
         style={{ borderRadius: mode === 'bio' ? 28 : 31 }}
       >
@@ -423,7 +423,7 @@ export const DynamicProfilePill: React.FC<ProfilePillProps> = ({
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="relative min-h-screen w-full overflow-hidden bg-[#f4f4f5] flex items-center justify-center p-4 selection:bg-black selection:text-white">
+      <main className="relative min-h-screen w-full overflow-hidden bg-[#f4f4f5] dark:bg-transparent flex items-center justify-center p-4 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
         {/* Pill enters slowly on first load */}
         <motion.div
           className="relative"

@@ -26,9 +26,6 @@ export interface InviteFriendCardProps {
 
 type Step = 1 | 2 | 3;
 
-const MUTED = '#6b6f80'; // 5:1 on white, readable at small sizes
-const DANGER = '#d23c42';
-
 const LABELS: Record<Step, string> = { 1: 'Next', 2: 'Send invite', 3: 'Invite someone else' };
 const DOMAINS = ['gmail.com', 'outlook.com', 'icloud.com', 'yahoo.com', 'hotmail.com', 'proton.me'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -55,18 +52,18 @@ const domainCompletion = (value: string) => {
 const firstNameOf = (name: string) => name.trim().split(/\s+/)[0] ?? '';
 
 const focusRing =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[rgba(10,10,20,0.28)]';
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[rgba(10,10,20,0.28)] dark:focus-visible:outline-white/40';
 
 const cardClass =
-  'relative z-10 bg-white border-[1.5px] border-[#e4e4e8] px-6 min-h-[60px] flex items-center overflow-hidden focus-within:border-[#c8c8d0] transition-[border-color] duration-200';
+  'relative z-10 bg-white dark:bg-[#222327] border-[1.5px] px-6 min-h-[60px] flex items-center overflow-hidden transition-[border-color] duration-200';
 
 const fieldClass =
-  'w-full bg-transparent border-0 outline-none p-0 text-[18px] font-medium tracking-[-0.01em] text-[#1c1d2b] placeholder:text-[#a3a5b3] placeholder:font-normal';
+  'w-full bg-transparent border-0 outline-none p-0 text-[18px] font-medium tracking-[-0.01em] text-[#1c1d2b] dark:text-[#f4f4f6] placeholder:text-[#a3a5b3] dark:placeholder:text-[#6f717d] placeholder:font-normal';
 
 const linkClass =
-  'text-[#1c1d2b] font-medium underline underline-offset-2 decoration-[#c8c8d0] hover:decoration-[#1c1d2b] cursor-pointer rounded-sm';
+  'text-[#1c1d2b] dark:text-[#f4f4f6] font-medium underline underline-offset-2 decoration-[#c8c8d0] dark:decoration-[#5a5c66] hover:decoration-[#1c1d2b] dark:hover:decoration-[#f4f4f6] cursor-pointer rounded-sm';
 
-const quietButtonClass = `text-[15px] font-medium text-[#6b6f80] hover:text-[#1c1d2b] transition-colors cursor-pointer rounded-md ${focusRing}`;
+const quietButtonClass = `text-[15px] font-medium text-[#6b6f80] dark:text-[#9b9da9] hover:text-[#1c1d2b] dark:hover:text-[#f4f4f6] transition-colors cursor-pointer rounded-md ${focusRing}`;
 
 const swap = {
   initial: { opacity: 0, y: 6 },
@@ -209,6 +206,10 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
     }
   };
 
+  const borderClass = error
+    ? 'border-[#f0b4b7] dark:border-[#7f3a3f]'
+    : 'border-[#e4e4e8] dark:border-[#34353c] focus-within:border-[#c8c8d0] dark:focus-within:border-[#52545e]';
+
   const trackCaret = (e: React.SyntheticEvent<HTMLInputElement>) => {
     const { selectionEnd, value } = e.currentTarget;
     setCaretAtEnd(selectionEnd === null || selectionEnd === value.length);
@@ -236,7 +237,7 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
             if (e.key === 'Escape') handleBack();
           }}
           style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
-          className="w-full max-w-[400px] text-[#1c1d2b] antialiased"
+          className="w-full max-w-[400px] text-[#1c1d2b] dark:text-[#f4f4f6] antialiased"
         >
           <h2 className="mb-7 px-1 text-[23px] font-bold tracking-[-0.02em] leading-none">Invite a friend</h2>
           <span className="sr-only" aria-live="polite">
@@ -259,8 +260,8 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
                   whileHover={step === 2 && !sending ? { y: -2 } : undefined}
                   whileTap={step === 2 && !sending ? { y: 0, scale: 0.99 } : undefined}
                   style={{ borderRadius: PEEK_RADIUS }}
-                  className={`relative z-0 mx-3 -mb-[18px] h-12 bg-[#fafafb] border-[1.5px] border-[#ececf0] px-5 pt-[6px] flex items-start justify-between gap-3 text-left text-[13px] font-medium text-[#6b6f80] transition-colors disabled:cursor-default ${
-                    step === 2 ? 'hover:text-[#1c1d2b] cursor-pointer' : ''
+                  className={`relative z-0 mx-3 -mb-[18px] h-12 bg-[#fafafb] dark:bg-[#1f2024] border-[1.5px] border-[#ececf0] dark:border-[#2e2f36] px-5 pt-[6px] flex items-start justify-between gap-3 text-left text-[13px] font-medium text-[#6b6f80] dark:text-[#9b9da9] transition-colors disabled:cursor-default ${
+                    step === 2 ? 'hover:text-[#1c1d2b] dark:hover:text-[#f4f4f6] cursor-pointer' : ''
                   } ${focusRing}`}
                 >
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -272,7 +273,7 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
                     layout="position"
                     animate={{ opacity: step === 2 ? 1 : 0 }}
                     transition={fade}
-                    className="underline underline-offset-2 decoration-[#dcdce2]"
+                    className="underline underline-offset-2 decoration-[#dcdce2] dark:decoration-[#4a4b54]"
                   >
                     Edit
                   </motion.span>
@@ -288,8 +289,8 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
                   initial={{ opacity: 0, y: 12, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  style={{ borderRadius: CARD_RADIUS, borderColor: error ? '#f0b4b7' : undefined }}
-                  className={cardClass}
+                  style={{ borderRadius: CARD_RADIUS }}
+                  className={`${cardClass} ${borderClass}`}
                 >
                   <motion.div layout="position" className="w-full">
                     <input
@@ -320,10 +321,9 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
                   exit={{ opacity: 0, y: 10, scale: 0.98 }}
                   style={{
                     borderRadius: CARD_RADIUS,
-                    borderColor: error ? '#f0b4b7' : undefined,
                     boxShadow: '0 1px 2px rgba(20,20,40,0.04), 0 10px 24px -14px rgba(20,20,40,0.22)',
                   }}
-                  className={cardClass}
+                  className={`${cardClass} ${borderClass}`}
                 >
                   <AnimatePresence mode="popLayout" initial={false}>
                     {step === 2 ? (
@@ -356,7 +356,7 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
                         {/* Inline domain completion */}
                         <div aria-hidden className={`${fieldClass} absolute inset-0 pointer-events-none whitespace-pre overflow-hidden flex items-center`}>
                           <span className="invisible">{completion ? email : ''}</span>
-                          <span className="text-[#a3a5b3] font-normal">{completion}</span>
+                          <span className="text-[#a3a5b3] dark:text-[#6f717d] font-normal">{completion}</span>
                         </div>
                       </motion.div>
                     ) : (
@@ -366,7 +366,7 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
                           initial={{ scale: 0.4, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           transition={{ type: 'spring', duration: 0.45, bounce: 0.4 }}
-                          className="w-6 h-6 shrink-0 rounded-full bg-black text-white grid place-items-center"
+                          className="w-6 h-6 shrink-0 rounded-full bg-black text-white dark:bg-white dark:text-black grid place-items-center"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
                             <motion.path
@@ -391,7 +391,7 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
             <div aria-live="polite" className="relative mt-2 px-1 min-h-[18px] text-[13px] leading-[18px]">
               <AnimatePresence mode="popLayout" initial={false}>
                 {noteKey !== 'empty' && (
-                  <motion.p key={noteKey} {...crossfade} style={{ color: error ? DANGER : MUTED }}>
+                  <motion.p key={noteKey} {...crossfade} className={error ? 'text-[#d23c42] dark:text-[#ff7a80]' : 'text-[#6b6f80] dark:text-[#9b9da9]'}>
                     {error ||
                       (reminder ? (
                         <>
@@ -437,7 +437,7 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
                         {...swap}
                         whileTap={{ scale: 0.95, transition: press }}
                         style={{ borderRadius: PILL_RADIUS }}
-                        className={`-ml-3 h-10 pl-3 pr-3.5 inline-flex items-center gap-2 text-[15px] font-medium text-[#4a4d5e] hover:text-[#1c1d2b] hover:bg-[#f3f3f6] active:bg-[#ececf0] transition-colors cursor-pointer ${focusRing}`}
+                        className={`-ml-3 h-10 pl-3 pr-3.5 inline-flex items-center gap-2 text-[15px] font-medium text-[#4a4d5e] dark:text-[#c3c5cf] hover:text-[#1c1d2b] dark:hover:text-white hover:bg-[#f3f3f6] dark:hover:bg-white/[0.08] active:bg-[#ececf0] dark:active:bg-white/[0.12] transition-colors cursor-pointer ${focusRing}`}
                       >
                         <span className="relative w-4 h-4 shrink-0">
                           <AnimatePresence mode="popLayout" initial={false}>
@@ -494,7 +494,7 @@ export const InviteFriendCard: React.FC<InviteFriendCardProps> = ({
                 whileHover={sending ? undefined : { scale: 1.015 }}
                 whileTap={sending ? undefined : { scale: 0.96, transition: press }}
                 style={{ borderRadius: PILL_RADIUS }}
-                className={`group h-14 px-7 inline-flex items-center gap-2.5 bg-black text-white text-[17px] font-semibold whitespace-nowrap overflow-hidden transition-opacity ${
+                className={`group h-14 px-7 inline-flex items-center gap-2.5 bg-black text-white dark:bg-white dark:text-black text-[17px] font-semibold whitespace-nowrap overflow-hidden transition-opacity ${
                   sending ? 'opacity-70 cursor-progress' : 'hover:opacity-90 cursor-pointer'
                 } ${focusRing}`}
               >

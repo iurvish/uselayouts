@@ -627,7 +627,7 @@ export const LeatherCardWallet: React.FC<LeatherCardWalletProps> = ({
         </AnimatePresence>
       </div>
 
-      <p aria-live="polite" className="mt-8 text-xs text-zinc-500 text-center">
+      <p aria-live="polite" className="mt-8 text-xs text-zinc-500 dark:text-zinc-400 text-center">
         {hint}
       </p>
     </div>

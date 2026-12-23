@@ -352,7 +352,7 @@ export const FloatingCapsuleDock: React.FC<FloatingCapsuleDockProps> = ({
               spotlightOpacity.set(0);
               handleHover(null);
             }}
-            className="relative flex flex-col items-center p-2 gap-1.5 bg-[#0a0a0c] text-white rounded-[32px] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08),inset_0_1px_1px_rgba(255,255,255,0.15)]"
+            className="relative flex flex-col items-center p-2 gap-1.5 bg-[#0a0a0c] text-white rounded-[32px] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08),inset_0_1px_1px_rgba(255,255,255,0.15)] dark:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.14),inset_0_1px_1px_rgba(255,255,255,0.15)]"
           >
             {/* Cursor-following spotlight */}
             <motion.div

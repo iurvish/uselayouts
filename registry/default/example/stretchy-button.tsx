@@ -297,6 +297,8 @@ const variantStyles: Record<
     text: string;
     shadow: string;
     stroke?: string;
+    /** CSS variables for variants whose colors change with the theme */
+    vars?: string;
     gradient?: boolean;
     gradientColors?: [string, string];
   }
@@ -308,8 +310,9 @@ const variantStyles: Record<
     stroke: "#1A4BC2",
   },
   secondary: {
-    fill: "#F1F5F9",
+    fill: "var(--stretchy-fill, #F1F5F9)",
     text: "text-slate-900 dark:text-slate-100",
+    vars: "[--stretchy-label:#0f172a] dark:[--stretchy-label:#f1f5f9] dark:[--stretchy-fill:#1E293B]",
     shadow: "none",
     stroke: "#CBD5E1",
   },
@@ -319,14 +322,16 @@ const variantStyles: Record<
     shadow: "none",
   },
   outline: {
-    fill: "rgba(255, 255, 255, 0.9)",
+    fill: "var(--stretchy-fill, rgba(255, 255, 255, 0.9))",
     text: "text-neutral-900 dark:text-neutral-100",
+    vars: "[--stretchy-label:#171717] dark:[--stretchy-label:#f5f5f5] dark:[--stretchy-fill:rgba(23,23,23,0.9)]",
     shadow: "none",
     stroke: "#94A3B8",
   },
   ghost: {
-    fill: "rgba(241, 245, 249, 0.6)",
+    fill: "var(--stretchy-fill, rgba(241, 245, 249, 0.6))",
     text: "text-slate-700 dark:text-slate-200",
+    vars: "[--stretchy-label:#334155] dark:[--stretchy-label:#e2e8f0] dark:[--stretchy-fill:rgba(51,65,85,0.5)]",
     shadow: "none",
   },
   dark: {
@@ -906,6 +911,7 @@ export const StretchyButton = React.forwardRef<HTMLButtonElement, StretchyButton
           "relative inline-flex items-center justify-center select-none touch-none outline-none max-w-[92vw]",
           disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
           "focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-slate-400 rounded-full",
+          variantConfig.vars,
           className
         )}
       >
@@ -979,13 +985,15 @@ export const StretchyButton = React.forwardRef<HTMLButtonElement, StretchyButton
             {isStringContent && (
               <text
                 ref={textRef}
-                fill="#FFFFFF"
                 fontSize={fontSize}
                 fontFamily="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif"
                 fontWeight="500"
                 dominantBaseline="central"
                 className="select-none pointer-events-none"
-                style={{ textShadow: "0 1px 1px rgba(0,0,0,0.12)" }}
+                style={{
+                  fill: "var(--stretchy-label, #FFFFFF)",
+                  textShadow: variantConfig.vars ? undefined : "0 1px 1px rgba(0,0,0,0.12)",
+                }}
               >
                 <textPath
                   href={`#${centerlinePathId}`}

@@ -30,6 +30,10 @@ export function OpenPreview({
     name === "stack-scroll-reveal" ||
     name === "scroll-split-cards";
 
+  // A modal overlay has to cover the page controls too, so this preview is not
+  // isolated the way the others are.
+  const coversPage = name === "alert-drawer";
+
   const inner = Component ? (
     <div
       className={cn(
@@ -53,6 +57,7 @@ export function OpenPreview({
         "component-showcase dark grid w-full min-w-0 text-foreground",
         fill ? "h-full" : "h-max",
         nestedPageScroll && "min-h-0",
+        coversPage && "isolation-auto!",
         className,
       )}
       style={

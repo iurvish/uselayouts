@@ -22,7 +22,7 @@
   "updatedAt": "2026-10-03T16:40:54.286Z",
   "previewBackground": {
     "light": "hsl(0 0% 100%)",
-    "dark": "#8d8e9a"
+    "dark": "hsl(225 7% 11%)"
   },
   "hintTop": 80,
   "showHint": false,
