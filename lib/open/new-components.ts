@@ -1,5 +1,6 @@
 /** Components uploaded in the latest friend commit on feat/revive. */
 export const NEW_COMPONENT_SLUGS = new Set([
+  "bookshelf",
   "accessible-action",
   "accordionos",
   "card-folder",
@@ -38,6 +39,10 @@ export const NEW_COMPONENT_SLUGS = new Set([
   "gooey-navbar",
   "dynamic-grid-gallery",
   "scroll-split-cards",
+  "flower-menu",
+  "memory-card-stack",
+  "paywall",
+  "slider",
   "graph-slider",
   "transaction-status",
   "alert-drawer",

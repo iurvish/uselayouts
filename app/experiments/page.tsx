@@ -1,6 +1,6 @@
 "use client";
 
-/* Gallery of the components this branch adds.
+/* Gallery of recently added components.
  *
  * globals.css puts the DARK token set on :root and makes light opt-in via .light,
  * so a panel showing a token-themed component must declare which theme it is in —
@@ -13,6 +13,10 @@ import ProCard from "@/registry/default/example/pro-card";
 import StretchyButton from "@/registry/default/example/stretchy-button";
 import TaskCard from "@/registry/default/example/task-card";
 import WheelDatePicker from "@/registry/default/example/wheel-date-picker";
+import FlowerMenu from "@/registry/default/example/flower-menu";
+import MemoryCardStack from "@/registry/default/example/memory-card-stack";
+import Paywall from "@/registry/default/example/paywall";
+import Slider from "@/registry/default/example/slider";
 import AlertDrawer from "./alert-drawer";
 import GraphSlider from "./graph-slider";
 import PaddingGlobal from "./padding-global";
@@ -120,6 +124,32 @@ const ITEMS: Item[] = [
     // standalone would impose its own full-screen backdrop over the gallery.
     render: () => <ProCard standalone={false} showReplay={false} />,
   },
+  {
+    name: "Flower Menu",
+    note: "Press the plus: ten satellites bloom outward on a stagger and the plus turns into a cross.",
+    theme: "light",
+    // Brings its own 420px panel and parchment background.
+    flush: true,
+    render: () => <FlowerMenu />,
+  },
+  {
+    name: "Memory Card Stack",
+    note: "Page through the stack, or expand a card. Themed off the shadcn tokens.",
+    theme: "light",
+    render: () => <MemoryCardStack />,
+  },
+  {
+    name: "Paywall",
+    note: "Switch plans on the segmented control and the price rolls over to match.",
+    theme: "light",
+    render: () => <Paywall />,
+  },
+  {
+    name: "Slider",
+    note: "Drag across the bar: the two shares track the pointer 1:1 and the brighter side is whichever is ahead.",
+    theme: "light",
+    render: () => <Slider />,
+  },
 ];
 
 export default function ExperimentsPage() {
@@ -128,7 +158,7 @@ export default function ExperimentsPage() {
       <header className="mx-auto mb-16 max-w-5xl">
         <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Experiments</h1>
         <p className="mt-2 text-sm text-neutral-500">
-          New components on <code className="font-mono">feat/arsenic</code>.
+          Recently added components.
         </p>
       </header>
 

@@ -55,21 +55,6 @@
       ]
     },
     {
-      "name": "alert-drawer",
-      "type": "registry:component",
-      "title": "Alert Drawer",
-      "description": "An animated React confirmation drawer where the Continue button morphs into the dialog as the card slides up.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/alert-drawer.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "analog-stick",
       "type": "registry:component",
       "title": "Analog Stick",
@@ -105,26 +90,6 @@
       ]
     },
     {
-      "name": "app-profile",
-      "type": "registry:component",
-      "title": "App Profile",
-      "description": "An animated React profile card that grows from a small pill into a greeting, a bio and a row of social links.",
-      "dependencies": [
-        "clsx",
-        "framer-motion",
-        "lucide-react",
-        "motion",
-        "react",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/app-profile.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "bento-card",
       "type": "registry:component",
       "title": "Bento Card",
@@ -144,21 +109,14 @@
       ]
     },
     {
-      "name": "book-acall-button",
+      "name": "bookshelf",
       "type": "registry:component",
-      "title": "Book ACall Button",
-      "description": "A book acall button control with clear active states and motion.",
-      "dependencies": [
-        "clsx",
-        "framer-motion",
-        "lucide-react",
-        "motion",
-        "react",
-        "tailwind-merge"
-      ],
+      "title": "Bookshelf",
+      "description": "A shelf of cloth-bound books. Pull one out and it opens on the desk: covers swing on a hinge and pages turn by the corner.",
+      "dependencies": [],
       "files": [
         {
-          "path": "registry/default/example/book-acall-button.tsx",
+          "path": "registry/default/example/bookshelf.tsx",
           "type": "registry:component"
         }
       ]
@@ -219,26 +177,6 @@
       "files": [
         {
           "path": "registry/default/example/card-folder.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "card-wallet",
-      "type": "registry:component",
-      "title": "Card Wallet",
-      "description": "An animated React wallet where you drag a card out of a leather sleeve and reveal its details with a Face ID style unlock.",
-      "dependencies": [
-        "clsx",
-        "framer-motion",
-        "lucide-react",
-        "motion",
-        "react",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/card-wallet.tsx",
           "type": "registry:component"
         }
       ]
@@ -580,25 +518,6 @@
       ]
     },
     {
-      "name": "floating-capsule-dock",
-      "type": "registry:component",
-      "title": "Floating Capsule Dock",
-      "description": "A floating React dock with a gliding hover highlight, a tooltip that morphs between items and keyboard shortcuts.",
-      "dependencies": [
-        "clsx",
-        "framer-motion",
-        "motion",
-        "react",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/floating-capsule-dock.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "fluid-expanding-grid",
       "type": "registry:component",
       "title": "Fluid Expanding Grid",
@@ -669,32 +588,6 @@
       ]
     },
     {
-      "name": "gooey-navbar",
-      "type": "registry:component",
-      "title": "Gooey Navbar",
-      "description": "A pill nav that melts into its neighbor when you hover — liquid bridges, active dot.",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/example/gooey-navbar.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "graph-slider",
-      "type": "registry:component",
-      "title": "Graph Slider",
-      "description": "An animated React chart slider with a dot that follows the line as you scrub, showing the time at every point.",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/default/example/graph-slider.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "holographic-referral-card",
       "type": "registry:component",
       "title": "Holographic Referral Card",
@@ -707,6 +600,19 @@
       "files": [
         {
           "path": "registry/default/example/holographic-referral-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gooey-navbar",
+      "type": "registry:component",
+      "title": "Gooey Navbar",
+      "description": "A pill nav that melts into its neighbor when you hover — liquid bridges, active dot.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/example/gooey-navbar.tsx",
           "type": "registry:component"
         }
       ]
@@ -746,25 +652,6 @@
       "files": [
         {
           "path": "registry/default/example/inline-edit.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "invite-friend-card",
-      "type": "registry:component",
-      "title": "Invite Friend Card",
-      "description": "A React invite form that collects a name and email in two steps, completes common email domains and confirms the send.",
-      "dependencies": [
-        "clsx",
-        "framer-motion",
-        "motion",
-        "react",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/invite-friend-card.tsx",
           "type": "registry:component"
         }
       ]
@@ -879,23 +766,6 @@
       ]
     },
     {
-      "name": "paper-shred-button",
-      "type": "registry:component",
-      "title": "Paper Shred Button",
-      "description": "Hover Delete and a page appears above it. Click and the page clips away while paper strips draw in below. After a few seconds it resets so you can shred again.",
-      "dependencies": [
-        "motion",
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/paper-shred-button.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "perspective-text-scroll",
       "type": "registry:component",
       "title": "Perspective Text Scroll",
@@ -927,6 +797,23 @@
       "files": [
         {
           "path": "registry/default/example/photo-albums.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "paper-shred-button",
+      "type": "registry:component",
+      "title": "Paper Shred Button",
+      "description": "Hover Delete and a page appears above it. Click and the page clips away while paper strips draw in below. After a few seconds it resets so you can shred again.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/paper-shred-button.tsx",
           "type": "registry:component"
         }
       ]
@@ -999,24 +886,6 @@
       "files": [
         {
           "path": "registry/default/example/pricing-card.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "pro-card",
-      "type": "registry:component",
-      "title": "Pro Card",
-      "description": "A pro card layout for browsing items with fluid motion.",
-      "dependencies": [
-        "clsx",
-        "motion",
-        "react",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/pro-card.tsx",
           "type": "registry:component"
         }
       ]
@@ -1268,73 +1137,6 @@
       ]
     },
     {
-      "name": "stretchy-button",
-      "type": "registry:component",
-      "title": "Stretchy Button",
-      "description": "An elastic React button that stretches like rubber as you drag it and snaps back with spring physics.",
-      "dependencies": [
-        "clsx",
-        "motion",
-        "react",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/stretchy-button.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "swipe-to-favorite",
-      "type": "registry:component",
-      "title": "Swipe to Favorite",
-      "description": "A React swipe gesture for list rows that reveals a star behind the row and pops a favorite badge on the icon.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/swipe-to-favorite.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "tactile-button",
-      "type": "registry:component",
-      "title": "Tactile Button",
-      "description": "A liquid-glass rocker that tilts into its well when you press it.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/tactile-button.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "task-card",
-      "type": "registry:component",
-      "title": "Task Card",
-      "description": "An animated React task card that expands into a checklist with a segmented progress bar, priority and status menus.",
-      "dependencies": [
-        "clsx",
-        "lucide-react",
-        "motion",
-        "react",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "registry/default/example/task-card.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "theme-toggle",
       "type": "registry:component",
       "title": "Theme Toggle",
@@ -1348,16 +1150,16 @@
       "dependencies": []
     },
     {
-      "name": "transaction-status",
+      "name": "tactile-button",
       "type": "registry:component",
-      "title": "Transaction Status",
-      "description": "An animated React status pill that morphs from Analyzing Transaction to Transaction Safe, with a sliding word and a spinner.",
+      "title": "Tactile Button",
+      "description": "A liquid-glass rocker that tilts into its well when you press it.",
       "dependencies": [
         "motion"
       ],
       "files": [
         {
-          "path": "registry/default/example/transaction-status.tsx",
+          "path": "registry/default/example/tactile-button.tsx",
           "type": "registry:component"
         }
       ]
@@ -1395,6 +1197,278 @@
       "files": [
         {
           "path": "registry/default/example/wheel-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flower-menu",
+      "type": "registry:component",
+      "title": "Flower Menu",
+      "description": "A radial flower-style quick actions menu with staggered smooth motion.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/flower-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "memory-card-stack",
+      "type": "registry:component",
+      "title": "Memory Card Stack",
+      "description": "A fanned deck of five photographs. Start brings the top card up, then you page through it with the controls or throw it aside.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/memory-card-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "paywall",
+      "type": "registry:component",
+      "title": "Paywall",
+      "description": "A premium paywall component with a pick your price detent slider, animated numeric price transitions, and a segmented plan control.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/paywall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "description": "A dual-sided ratio slider animated with spring physics and drag interactions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/slider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "alert-drawer",
+      "type": "registry:component",
+      "title": "Alert Drawer",
+      "description": "An animated React confirmation drawer where the Continue button morphs into the dialog as the card slides up.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/alert-drawer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "app-profile",
+      "type": "registry:component",
+      "title": "App Profile",
+      "description": "An animated React profile card that grows from a small pill into a greeting, a bio and a row of social links.",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/app-profile.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "book-acall-button",
+      "type": "registry:component",
+      "title": "Book ACall Button",
+      "description": "A book acall button control with clear active states and motion.",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/book-acall-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-wallet",
+      "type": "registry:component",
+      "title": "Card Wallet",
+      "description": "An animated React wallet where you drag a card out of a leather sleeve and reveal its details with a Face ID style unlock.",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/card-wallet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "floating-capsule-dock",
+      "type": "registry:component",
+      "title": "Floating Capsule Dock",
+      "description": "A floating React dock with a gliding hover highlight, a tooltip that morphs between items and keyboard shortcuts.",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/floating-capsule-dock.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "graph-slider",
+      "type": "registry:component",
+      "title": "Graph Slider",
+      "description": "An animated React chart slider with a dot that follows the line as you scrub, showing the time at every point.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/default/example/graph-slider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "invite-friend-card",
+      "type": "registry:component",
+      "title": "Invite Friend Card",
+      "description": "A React invite form that collects a name and email in two steps, completes common email domains and confirms the send.",
+      "dependencies": [
+        "clsx",
+        "framer-motion",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/invite-friend-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pro-card",
+      "type": "registry:component",
+      "title": "Pro Card",
+      "description": "A pro card layout for browsing items with fluid motion.",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/pro-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stretchy-button",
+      "type": "registry:component",
+      "title": "Stretchy Button",
+      "description": "An elastic React button that stretches like rubber as you drag it and snaps back with spring physics.",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/stretchy-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "swipe-to-favorite",
+      "type": "registry:component",
+      "title": "Swipe to Favorite",
+      "description": "A React swipe gesture for list rows that reveals a star behind the row and pops a favorite badge on the icon.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/swipe-to-favorite.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "task-card",
+      "type": "registry:component",
+      "title": "Task Card",
+      "description": "An animated React task card that expands into a checklist with a segmented progress bar, priority and status menus.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/task-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "transaction-status",
+      "type": "registry:component",
+      "title": "Transaction Status",
+      "description": "An animated React status pill that morphs from Analyzing Transaction to Transaction Safe, with a sliding word and a spinner.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/default/example/transaction-status.tsx",
           "type": "registry:component"
         }
       ]
