@@ -20,7 +20,6 @@ const TRAIL = 34;
 const move = { duration: 0.3, ease: [0.3, 0, 0.2, 1] } as const;
 const fadeIn = { duration: 0.14, delay: 0.08, ease: "linear" } as const;
 const fadeOut = { duration: 0.11, ease: "linear" } as const;
-const tint = { duration: 0.16, delay: 0.05, ease: "linear" } as const;
 
 export default function TransactionStatus() {
   const [safe, setSafe] = useState(true);
@@ -63,14 +62,14 @@ export default function TransactionStatus() {
         key={widths ? "ready" : "measuring"}
         role="status"
         aria-label={safe ? "Transaction Safe" : "Analyzing Transaction"}
-        className={`${font.className} relative h-[76px] rounded-full text-[29px] leading-none ${widths ? "" : "invisible"}`}
+        className={`${font.className} relative h-[76px] rounded-full text-[29px] leading-none transition-colors delay-50 duration-150 ease-linear ${
+          safe
+            ? "bg-[#b8f5e4] text-[#00c781] dark:bg-[#0d3b2e] dark:text-[#2fe0a0]"
+            : "bg-[#d3f4fe] text-[#00b2f5] dark:bg-[#0b3344] dark:text-[#3cc8ff]"
+        } ${widths ? "" : "invisible"}`}
         initial={false}
-        animate={{
-          width: LEAD + text + TRAIL,
-          backgroundColor: safe ? "#b8f5e4" : "#d3f4fe",
-          color: safe ? "#00c781" : "#00b2f5",
-        }}
-        transition={{ width: move, backgroundColor: tint, color: tint }}
+        animate={{ width: LEAD + text + TRAIL }}
+        transition={{ width: move }}
       >
         <span className="absolute left-[28px] top-[22px] size-8">
           <AnimatePresence initial={false}>
@@ -84,7 +83,7 @@ export default function TransactionStatus() {
               {safe ? (
                 <svg viewBox="0 0 32 32" className="size-8">
                   <circle cx="16" cy="16" r="16" fill="currentColor" />
-                  <path d="m9.5 16.5 4.5 4.5 8.5-9" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="m9.5 16.5 4.5 4.5 8.5-9" fill="none" className="stroke-white dark:stroke-[#0d3b2e]" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               ) : (
                 <svg viewBox="0 0 32 32" className="size-8 animate-spin [animation-duration:450ms]" fill="none" stroke="currentColor" strokeWidth="4.5">

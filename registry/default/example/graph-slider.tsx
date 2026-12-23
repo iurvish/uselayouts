@@ -48,11 +48,11 @@ export default function GraphSlider() {
         e.preventDefault();
         setProgress((p) => Math.min(1, Math.max(0, p + step / RANGE)));
       }}
-      className="relative h-[217px] w-[366px] touch-none select-none outline-none focus-visible:ring-2 focus-visible:ring-[#0091ff]/40"
+      className="relative [--area:#e8e8e8] [--area-active:#cce4fb] [--line:#c9c9c9] dark:[--area:#2e3037] dark:[--area-active:#0e3f6e] dark:[--line:#54565f] h-[217px] w-[366px] touch-none select-none outline-none focus-visible:ring-2 focus-visible:ring-[#0091ff]/40"
     >
       <div className="absolute inset-y-0 left-0 w-0" style={{ transform: `translateX(${x}px)` }}>
-        <div className="absolute -left-px top-[10px] h-[207px] w-[2px] rounded-full bg-black/[0.09]" />
-        <div className="absolute top-0 flex h-6 -translate-x-1/2 items-center whitespace-nowrap rounded-full bg-[#e8e8e8] px-2.5 text-[13px] tabular-nums text-[#171717]">
+        <div className="absolute -left-px top-[10px] h-[207px] w-[2px] rounded-full bg-black/[0.09] dark:bg-white/[0.12]" />
+        <div className="absolute top-0 flex h-6 -translate-x-1/2 items-center whitespace-nowrap rounded-full bg-[#e8e8e8] px-2.5 text-[13px] tabular-nums text-[#171717] dark:bg-[#2c2d33] dark:text-[#f4f4f5]">
           {formatTime(START + Math.round(progress * RANGE))}
         </div>
       </div>
@@ -60,17 +60,17 @@ export default function GraphSlider() {
       <svg width="366" height="213" viewBox="0 0 366 213" fill="none" className="absolute left-0 top-0 overflow-visible">
         <defs>
           <linearGradient id={`${id}g`} x1="0" y1="50" x2="0" y2="212" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#e8e8e8" />
-            <stop offset="1" stopColor="#e8e8e8" stopOpacity="0" />
+            <stop style={{ stopColor: "var(--area)" }} />
+            <stop offset="1" style={{ stopColor: "var(--area)" }} stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`${id}b`} x1="0" y1="50" x2="0" y2="212" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#cce4fb" />
-            <stop offset="1" stopColor="#cce4fb" stopOpacity="0" />
+            <stop style={{ stopColor: "var(--area-active)" }} />
+            <stop offset="1" style={{ stopColor: "var(--area-active)" }} stopOpacity="0" />
           </linearGradient>
         </defs>
         <g strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d={AREA} fill={`url(#${id}g)`} />
-          <path ref={path} d={PATH} stroke="#c9c9c9" />
+          <path ref={path} d={PATH} style={{ stroke: "var(--line)" }} />
           <g style={{ clipPath: `inset(-10px ${366 - x}px -10px -10px)` }}>
             <path d={AREA} fill={`url(#${id}b)`} />
             <path d={PATH} stroke="#0091ff" />

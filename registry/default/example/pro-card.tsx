@@ -415,6 +415,23 @@ export const ProCard: React.FC<ProCardProps> = ({
           transition: opacity 0.4s var(--out), transform 0.5s var(--spring); z-index: 999;
         }
         .pro-card-scope .replay.show { opacity: 1; transform: none; pointer-events: auto; }
+        .pro-card-scope:is(.dark *):not(:is(.light, .light *)) { --ink: #f4f4f6; --muted: #9b9ca6; }
+        .pro-card-standalone:is(.dark *):not(:is(.light, .light *)) { background: #1b1c20; }
+        .pro-card-scope:is(.dark *):not(:is(.light, .light *)) .card {
+          background: #222327;
+          box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 24px 48px -12px rgba(0,0,0,0.6);
+        }
+        .pro-card-scope:is(.dark *):not(:is(.light, .light *)) .hero::before {
+          background-image: radial-gradient(40% 60% at 20% 30%, #3b2d6b 0%, transparent 70%),
+                            radial-gradient(45% 65% at 80% 40%, #123f5c 0%, transparent 70%),
+                            radial-gradient(40% 55% at 50% 90%, #552544 0%, transparent 70%);
+          background-color: #1d1e24;
+        }
+        .pro-card-scope:is(.dark *):not(:is(.light, .light *)) .hero::after {
+          background: linear-gradient(to bottom, rgba(34,35,39,0), #222327);
+        }
+        .pro-card-scope:is(.dark *):not(:is(.light, .light *)) .cta,
+        .pro-card-scope:is(.dark *):not(:is(.light, .light *)) .replay { color: #0a0a0b; }
         @media (max-width: 480px) {
           .pro-card-scope .body { padding: 4px 22px 24px; }
           .pro-card-scope .sub { font-size: 14px; }

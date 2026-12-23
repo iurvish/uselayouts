@@ -169,7 +169,7 @@ export const BookACallButton: React.FC<BookACallButtonProps> = ({
       animate={{ width: width || 'auto' }}
       transition={ready ? t(glide) : { duration: 0 }}
       whileTap={{ scale: 0.97, transition: { type: 'spring', stiffness: 500, damping: 30 } }}
-      className={`relative inline-block shrink-0 select-none cursor-pointer overflow-hidden rounded-full bg-[#111111] text-white border border-white/[0.06] shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35),0_4px_10px_-4px_rgba(0,0,0,0.2)] outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8ea] ${className}`}
+      className={`relative inline-block shrink-0 select-none cursor-pointer overflow-hidden rounded-full bg-[#111111] text-white border border-white/[0.06] dark:border-white/[0.16] shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35),0_4px_10px_-4px_rgba(0,0,0,0.2)] outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-offset-2 focus-visible:ring-offset-[#e8e8ea] dark:focus-visible:ring-white/40 dark:focus-visible:ring-offset-[#1b1c20] ${className}`}
       style={{ height: HEIGHT, x: magnetX, y: magnetY }}
     >
       {/* Cursor light */}
