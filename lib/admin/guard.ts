@@ -25,14 +25,12 @@ export async function isAdminUser() {
   const allowed = adminEmails();
   if (allowed.length === 0) return false;
 
-  const { createClient } = await import("@/lib/supabase/server");
+  const { getSessionUser } = await import("@/lib/auth/server");
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    const email = user?.email?.toLowerCase();
-    return Boolean(email && allowed.includes(email));
+    const user = await getSessionUser();
+    // An address nobody has proven they own must never match the allowlist.
+    if (!user?.emailVerified) return false;
+    return allowed.includes(user.email.toLowerCase());
   } catch {
     return false;
   }

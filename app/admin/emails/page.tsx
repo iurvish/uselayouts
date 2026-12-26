@@ -41,9 +41,10 @@ export default function AdminEmailsPage() {
           </p>
           <h1 className="text-2xl font-medium tracking-tight">Auth emails</h1>
           <p className="text-muted-foreground mt-1 max-w-xl text-sm">
-            Figma 400:9195 layout. Paste HTML from{" "}
-            <code className="text-foreground">emails/auth/*.html</code> into
-            Supabase → Authentication → Email Templates. Subject:{" "}
+            Figma 400:9195 layout, also in{" "}
+            <code className="text-foreground">emails/auth/*.html</code>. Preview
+            only: Neon Auth sends its own template until a webhook delivers
+            these. Subject:{" "}
             <span className="text-foreground">{subject}</span>
           </p>
         </div>

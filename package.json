@@ -25,7 +25,7 @@
     "lint": "eslint",
     "build:docs": "fumadocs-mdx",
     "build:registry": "tsx scripts/build-component-dates.mts && tsx scripts/build-registry.mts",
-    "push:auth-emails": "tsx scripts/push-auth-emails.mts",
+    "db:migrate": "tsx scripts/db-migrate.mts",
     "postinstall": "fumadocs-mdx",
     "build:dates": "tsx scripts/build-component-dates.mts"
   },
@@ -39,12 +39,14 @@
     "@hugeicons/core-free-icons": "^2.0.0",
     "@hugeicons/react": "^1.1.1",
     "@ncdai/react-wheel-picker": "^1.2.3",
+    "@neon/auth": "^0.9.0",
+    "@neon/config": "^1.20.0",
+    "@neon/env": "^2.2.1",
+    "@neondatabase/serverless": "^1.2.2",
     "@next/third-parties": "^16.1.1",
     "@number-flow/react": "^0.5.10",
     "@radix-ui/react-collapsible": "^1.1.12",
     "@shikijs/transformers": "^4.4.3",
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.116.0",
     "@types/mdx": "^2.0.13",
     "@vercel/analytics": "^1.6.1",
     "canvas-confetti": "^1.9.4",
@@ -102,12 +104,6 @@
     }
   },
   "resolutions": {
-    "sharp": "0.34.5",
-    "@supabase/auth-js": "2.116.0",
-    "@supabase/supabase-js": "2.116.0",
-    "@supabase/functions-js": "2.116.0",
-    "@supabase/postgrest-js": "2.116.0",
-    "@supabase/realtime-js": "2.116.0",
-    "@supabase/storage-js": "2.116.0"
+    "sharp": "0.34.5"
   }
 }

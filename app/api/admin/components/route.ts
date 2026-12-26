@@ -5,7 +5,7 @@ import {
   upsertComponent,
 } from "@/lib/admin/components-fs";
 import { extractControlsFromSource } from "@/lib/admin/dial-extract";
-import { getComponentCopyStats } from "@/lib/supabase/admin";
+import { getComponentCopyStats } from "@/lib/db/components";
 import { DATES, latestBatch } from "@/lib/browse/ranking";
 
 export async function GET() {

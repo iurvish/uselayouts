@@ -4,7 +4,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import type { User } from "@supabase/supabase-js";
 
 import { SearchIcon } from "./icons";
 import {
@@ -14,23 +13,11 @@ import {
 } from "@/components/ui/tooltip";
 import { formatStarCount, GITHUB_URL } from "@/lib/github";
 import { useAuth } from "@/components/auth/auth-provider";
+import type { AuthUser } from "@/lib/auth/client";
 import { BrandLogo } from "@/components/brand-logo";
 
-function userAvatarUrl(user: User) {
-  const meta = user.user_metadata ?? {};
-  if (typeof meta.avatar_url === "string" && meta.avatar_url)
-    return meta.avatar_url;
-  if (typeof meta.picture === "string" && meta.picture) return meta.picture;
-  return null;
-}
-
-function userInitials(user: User) {
-  const meta = user.user_metadata ?? {};
-  const name =
-    (typeof meta.full_name === "string" && meta.full_name) ||
-    (typeof meta.name === "string" && meta.name) ||
-    user.email ||
-    "?";
+function userInitials(user: AuthUser) {
+  const name = user.name || user.email || "?";
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length >= 2) {
     return `${parts[0]![0]!}${parts[1]![0]!}`.toUpperCase();
@@ -39,9 +26,9 @@ function userInitials(user: User) {
 }
 
 /** Display-only avatar — no menu on click. */
-function BrowseProfileAvatar({ user }: { user: User }) {
+function BrowseProfileAvatar({ user }: { user: AuthUser }) {
   const [failed, setFailed] = React.useState(false);
-  const src = userAvatarUrl(user);
+  const src = user.image;
 
   React.useEffect(() => {
     setFailed(false);

@@ -285,9 +285,8 @@ async function renameComponentSlug(from: string, to: string) {
   }
 
   try {
-    const { createServiceClient } = await import("@/lib/supabase/admin");
-    const supabase = createServiceClient();
-    if (supabase) await supabase.from("components").delete().eq("slug", from);
+    const { deleteComponentRow } = await import("@/lib/db/components");
+    await deleteComponentRow(from);
   } catch {
     // FS remains source of truth.
   }
@@ -395,7 +394,7 @@ export async function upsertComponent(input: UpsertComponentInput) {
   await rebuildRegistry();
 
   try {
-    const { upsertComponentRow } = await import("@/lib/supabase/admin");
+    const { upsertComponentRow } = await import("@/lib/db/components");
     await upsertComponentRow({
       slug: name,
       title: item.title,
@@ -490,9 +489,9 @@ export async function updateComponentMedia(
     videoUrl: media.videoUrl ?? undefined,
   });
 
-  // Best-effort Supabase metadata sync (needs SUPABASE_SERVICE_ROLE_KEY).
+  // Best-effort database metadata sync (needs DATABASE_URL).
   try {
-    const { upsertComponentRow } = await import("@/lib/supabase/admin");
+    const { upsertComponentRow } = await import("@/lib/db/components");
     await upsertComponentRow({
       slug: name,
       title: existing.item.title,
@@ -547,7 +546,7 @@ export async function clearComponentMedia(
   }
 
   try {
-    const { upsertComponentRow } = await import("@/lib/supabase/admin");
+    const { upsertComponentRow } = await import("@/lib/db/components");
     await upsertComponentRow({
       slug: name,
       title: existing.item.title,

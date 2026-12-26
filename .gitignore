@@ -60,3 +60,4 @@ bun.lock
 # local figma / export staging
 .tmp/
 .tmp-*.png
+.neon

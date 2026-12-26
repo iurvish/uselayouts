@@ -8,6 +8,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { LoginDialog } from "@/components/auth/login-dialog";
 import { SiteJsonLd } from "@/components/seo/json-ld";
+import { isAuthConfigured } from "@/lib/auth/server";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/seo/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -120,7 +121,7 @@ export default function RootLayout({
             `html.light` from localStorage/system, and it also registered a
             bare `d` keydown listener on window that toggled the theme. */}
         <RootProvider search={{ enabled: false }} theme={{ enabled: false }}>
-          <AuthProvider>
+          <AuthProvider configured={isAuthConfigured()}>
             {children}
             <LoginDialog />
           </AuthProvider>
