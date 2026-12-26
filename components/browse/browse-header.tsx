@@ -4,7 +4,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import type { User } from "@supabase/supabase-js";
 
 import { SearchIcon } from "./icons";
 import {
@@ -14,12 +13,13 @@ import {
 } from "@/components/ui/tooltip";
 import { formatStarCount, GITHUB_URL } from "@/lib/github";
 import { useAuth } from "@/components/auth/auth-provider";
+import type { AuthUser } from "@/lib/auth/client";
 import { BrandLogo } from "@/components/brand-logo";
 import { ProfileDialog } from "@/components/account/profile-dialog";
 import { UserAvatar } from "@/components/account/user-avatar";
 
 /** Opens the profile dialog, which is also where the MCP key lives. */
-function BrowseProfileButton({ user }: { user: User }) {
+function BrowseProfileButton({ user }: { user: AuthUser }) {
   const [open, setOpen] = React.useState(false);
 
   return (

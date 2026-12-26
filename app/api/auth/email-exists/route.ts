@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getSupabaseUrl } from "@/lib/supabase/env";
+import { getSql } from "@/lib/db/client";
 
 function normalizeEmail(value: unknown) {
   if (typeof value !== "string") return null;
@@ -9,7 +9,7 @@ function normalizeEmail(value: unknown) {
   return email;
 }
 
-/** Returns whether an auth user already exists for this email (service role). */
+/** Returns whether an auth user already exists for this email. */
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -27,35 +27,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Valid email required" }, { status: 400 });
   }
 
-  const url = getSupabaseUrl();
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) {
-    return NextResponse.json({ exists: false });
-  }
+  const sql = getSql();
+  if (!sql) return NextResponse.json({ exists: false });
 
   try {
-    const res = await fetch(
-      `${url}/auth/v1/admin/users?page=1&per_page=1&email=${encodeURIComponent(email)}`,
-      {
-        headers: {
-          Authorization: `Bearer ${key}`,
-          apikey: key,
-        },
-        cache: "no-store",
-      },
-    );
-
-    if (!res.ok) {
-      console.error("[auth/email-exists]", res.status, await res.text());
-      return NextResponse.json({ exists: false });
-    }
-
-    const json = (await res.json()) as { users?: Array<{ email?: string | null }> };
-    const exists = (json.users ?? []).some(
-      (user) => user.email?.toLowerCase() === email,
-    );
-
-    return NextResponse.json({ exists });
+    const rows = await sql`
+      select 1 from neon_auth."user" where email = ${email} limit 1`;
+    return NextResponse.json({ exists: rows.length > 0 });
   } catch (err) {
     console.error("[auth/email-exists]", err);
     return NextResponse.json({ exists: false });

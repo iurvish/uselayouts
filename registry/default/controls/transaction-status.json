@@ -1,0 +1,33 @@
+{
+  "dialConfig": {
+    "previewPadding": [
+      24,
+      0,
+      96,
+      4
+    ],
+    "spring": {
+      "type": "spring",
+      "visualDuration": 0.35,
+      "bounce": 0.2
+    },
+    "duration": [
+      0.3,
+      0.05,
+      2,
+      0.05
+    ]
+  },
+  "disabled": [],
+  "updatedAt": "2026-12-22T19:44:53.771Z",
+  "tags": [
+    "status",
+    "badge",
+    "pill",
+    "loader",
+    "wallet",
+    "micro interaction"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/transaction-status/poster-21fa31faa7.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/transaction-status/video-cc1aab189c.mp4"
+}

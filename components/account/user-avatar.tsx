@@ -3,28 +3,15 @@
 /* eslint-disable @next/next/no-img-element -- provider avatars, remote and tiny. */
 
 import * as React from "react";
-import type { User } from "@supabase/supabase-js";
 
+import type { AuthUser } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
 
-function userAvatarUrl(user: User) {
-  const meta = user.user_metadata ?? {};
-  if (typeof meta.avatar_url === "string" && meta.avatar_url)
-    return meta.avatar_url;
-  if (typeof meta.picture === "string" && meta.picture) return meta.picture;
-  return null;
+export function userDisplayName(user: AuthUser) {
+  return user.name || null;
 }
 
-export function userDisplayName(user: User) {
-  const meta = user.user_metadata ?? {};
-  return (
-    (typeof meta.full_name === "string" && meta.full_name) ||
-    (typeof meta.name === "string" && meta.name) ||
-    null
-  );
-}
-
-function userInitials(user: User) {
+function userInitials(user: AuthUser) {
   const name = userDisplayName(user) || user.email || "?";
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length >= 2) {
@@ -38,12 +25,12 @@ export function UserAvatar({
   size = 36,
   className,
 }: {
-  user: User;
+  user: AuthUser;
   size?: number;
   className?: string;
 }) {
   const [failed, setFailed] = React.useState(false);
-  const src = userAvatarUrl(user);
+  const src = user.image;
 
   React.useEffect(() => {
     setFailed(false);

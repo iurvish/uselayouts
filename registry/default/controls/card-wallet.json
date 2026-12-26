@@ -1,0 +1,43 @@
+{
+  "dialConfig": {
+    "previewPadding": [
+      24,
+      0,
+      96,
+      4
+    ],
+    "spring": {
+      "type": "spring",
+      "visualDuration": 0.35,
+      "bounce": 0.2
+    },
+    "duration": [
+      1.4,
+      0.05,
+      4.199999999999999,
+      0.05
+    ]
+  },
+  "disabled": [],
+  "updatedAt": "2026-12-22T19:45:09.767Z",
+  "previewBackground": {
+    "light": "hsl(0 0% 100%)",
+    "dark": "hsl(225 7% 11%)"
+  },
+  "hintTop": 80,
+  "showHint": false,
+  "hintKind": "click",
+  "hintHeading": "",
+  "hintDescription": "",
+  "hintHideOnScroll": false,
+  "tags": [
+    "wallet",
+    "cards",
+    "fintech",
+    "drag",
+    "payment",
+    "face id"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/card-wallet/poster-904d46d8ad.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/card-wallet/video-02ee86597c.mp4"
+}

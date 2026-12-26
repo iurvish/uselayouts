@@ -1,6 +1,7 @@
 /**
  * useLayouts auth email HTML — Figma 400:9195 layout.
- * Paste each template into Supabase → Authentication → Email Templates.
+ * Not sent yet: Neon Auth uses its own template unless a `send.magic_link`
+ * webhook delivers these instead.
  *
  * Shared Go vars: {{ .ConfirmationURL }} {{ .SiteURL }} {{ .Email }} {{ .Token }}
  */

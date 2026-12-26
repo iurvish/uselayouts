@@ -1,0 +1,31 @@
+---
+title: Alert Drawer
+description: An animated React confirmation drawer where the Continue button morphs into the dialog as the card slides up.
+---
+
+Alert Drawer asks people to confirm a risky action without losing their place. The button they pressed stays on screen, shrinks into the dialog's primary action and a card rises above it.
+
+## Usage
+
+```tsx
+import AlertDrawer from "@/components/alert-drawer";
+
+export default function Example() {
+  return <AlertDrawer />;
+}
+```
+
+## Features
+
+- One Continue button morphs between both states
+- Overlay and card share the same timing
+- Closes with Escape, the overlay, Cancel or the close button
+- Returns focus to the button and respects reduced motion
+
+## Where to use it
+
+Removing a wallet, deleting data, leaving with unsaved changes and other actions that need a second look.
+
+## Credits
+
+Inspired by the Alert Drawer by Preet (@wickedmishra).

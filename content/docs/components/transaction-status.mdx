@@ -1,0 +1,35 @@
+---
+title: Transaction Status
+description: An animated React status pill that morphs from Analyzing Transaction to Transaction Safe, with a sliding word and a spinner.
+---
+
+Transaction Status is a small state indicator for checks that take a moment. The pill changes width and color, the spinner becomes a check mark and the shared word slides into its new place.
+
+## Usage
+
+```tsx
+import TransactionStatus from "@/components/transaction-status";
+
+export default function Example() {
+  return <TransactionStatus />;
+}
+```
+
+## Features
+
+- The shared word slides while the other words cross-fade
+- Width, color and icon change together
+- Announced to screen readers as a status
+- Respects the reduced motion setting
+
+## Where to use it
+
+Wallets, checkout flows, fraud checks and file scanning.
+
+## Good to know
+
+The label uses Figtree through `next/font/google`, so it expects a Next.js app. In other setups, remove that import and set your own font.
+
+## Credits
+
+Inspired by a micro animation by Lochie Axon.

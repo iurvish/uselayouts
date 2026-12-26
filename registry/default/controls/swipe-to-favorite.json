@@ -1,0 +1,33 @@
+{
+  "dialConfig": {
+    "previewPadding": [
+      24,
+      0,
+      96,
+      4
+    ],
+    "spring": {
+      "type": "spring",
+      "visualDuration": 0.35,
+      "bounce": 0.2
+    },
+    "duration": [
+      0.8,
+      0.05,
+      2.4000000000000004,
+      0.05
+    ]
+  },
+  "disabled": [],
+  "updatedAt": "2026-12-22T19:45:01.205Z",
+  "tags": [
+    "swipe",
+    "gesture",
+    "list",
+    "favorite",
+    "crypto",
+    "mobile"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/swipe-to-favorite/poster-c2bb010e88.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/swipe-to-favorite/video-ccd231b0d1.mp4"
+}

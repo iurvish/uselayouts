@@ -1,38 +1,50 @@
 import { NextResponse } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { getSessionUser } from "@/lib/auth/server";
+import { getSql } from "@/lib/db/client";
 import { displayPrefix, generateApiKey, hashApiKey } from "@/lib/mcp/keys";
 
 /**
- * The signed-in visitor's MCP key. Every query runs on the cookie session, so
- * RLS, not this file, is what keeps one person out of another's key.
+ * The signed-in visitor's MCP key. Every query filters on the session's user
+ * id, which is what keeps one person out of another's key.
  */
 async function session() {
-  if (!isSupabaseConfigured()) return null;
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  return data.user ? { supabase, user: data.user } : null;
+  const sql = getSql();
+  const user = sql ? await getSessionUser() : null;
+  return sql && user ? { sql, userId: user.id } : null;
 }
 
 const unauthorized = () =>
   NextResponse.json({ error: "Sign in to manage your API key." }, { status: 401 });
 
+function failed(error: unknown) {
+  console.error("[keys]", error);
+  return NextResponse.json(
+    { error: "Something went wrong. Try again in a moment." },
+    { status: 500 },
+  );
+}
+
+type KeyRow = { key_prefix: string; created_at: Date; last_used_at: Date | null };
+
+const present = (row: KeyRow) => ({
+  prefix: row.key_prefix,
+  createdAt: row.created_at,
+  lastUsedAt: row.last_used_at,
+});
+
 export async function GET() {
   const auth = await session();
   if (!auth) return unauthorized();
 
-  const { data, error } = await auth.supabase
-    .from("api_keys")
-    .select("key_prefix, created_at, last_used_at")
-    .maybeSingle();
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  return NextResponse.json({
-    key: data
-      ? { prefix: data.key_prefix, createdAt: data.created_at, lastUsedAt: data.last_used_at }
-      : null,
-  });
+  try {
+    const [row] = await auth.sql`
+      select key_prefix, created_at, last_used_at
+      from public.api_keys where user_id = ${auth.userId}`;
+    return NextResponse.json({ key: row ? present(row as KeyRow) : null });
+  } catch (error) {
+    return failed(error);
+  }
 }
 
 /** Generates a key, replacing any existing one. The plaintext leaves only here. */
@@ -41,38 +53,34 @@ export async function POST() {
   if (!auth) return unauthorized();
 
   const secret = generateApiKey();
-
-  // Delete then insert rather than update: RLS grants no update, and this way
-  // the old key is gone before the new one can be used.
-  const { error: deleteError } = await auth.supabase
-    .from("api_keys")
-    .delete()
-    .eq("user_id", auth.user.id);
-  if (deleteError) return NextResponse.json({ error: deleteError.message }, { status: 500 });
-
-  const { data, error } = await auth.supabase
-    .from("api_keys")
-    .insert({
-      user_id: auth.user.id,
-      key_hash: hashApiKey(secret),
-      key_prefix: displayPrefix(secret),
-    })
-    .select("key_prefix, created_at, last_used_at")
-    .single();
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  return NextResponse.json({
-    secret,
-    key: { prefix: data.key_prefix, createdAt: data.created_at, lastUsedAt: data.last_used_at },
-  });
+  try {
+    // One statement, so the old key dies in the same instant the new one works.
+    const [row] = await auth.sql`
+      insert into public.api_keys (user_id, key_hash, key_prefix)
+      values (${auth.userId}, ${hashApiKey(secret)}, ${displayPrefix(secret)})
+      on conflict (user_id) do update set
+        key_hash = excluded.key_hash,
+        key_prefix = excluded.key_prefix,
+        created_at = now(),
+        last_used_at = null
+      returning key_prefix, created_at, last_used_at`;
+    return NextResponse.json(
+      { secret, key: present(row as KeyRow) },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    return failed(error);
+  }
 }
 
 export async function DELETE() {
   const auth = await session();
   if (!auth) return unauthorized();
 
-  const { error } = await auth.supabase.from("api_keys").delete().eq("user_id", auth.user.id);
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  return NextResponse.json({ key: null });
+  try {
+    await auth.sql`delete from public.api_keys where user_id = ${auth.userId}`;
+    return NextResponse.json({ key: null });
+  } catch (error) {
+    return failed(error);
+  }
 }

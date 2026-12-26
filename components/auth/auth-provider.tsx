@@ -2,20 +2,18 @@
 
 import * as React from "react";
 import { usePathname } from "next/navigation";
-import type { User } from "@supabase/supabase-js";
 
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/client";
+import { authClient, type AuthUser } from "@/lib/auth/client";
 
 type AuthContextValue = {
-  user: User | null;
+  user: AuthUser | null;
   loading: boolean;
   configured: boolean;
   loginOpen: boolean;
   openLogin: () => void;
   closeLogin: () => void;
   /**
-   * If signed in (or Supabase unset in local/dev), runs `action`.
+   * If signed in (or Neon Auth unset in local/dev), runs `action`.
    * Otherwise opens the login dialog and runs `action` after a successful sign-in.
    */
   requireAuth: (action?: () => void | Promise<void>) => Promise<boolean>;
@@ -24,10 +22,21 @@ type AuthContextValue = {
 
 const AuthContext = React.createContext<AuthContextValue | null>(null);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const configured = isSupabaseConfigured();
+async function fetchUser(): Promise<AuthUser | null> {
+  const { data } = await authClient.getSession();
+  return data?.user ?? null;
+}
+
+export function AuthProvider({
+  configured,
+  children,
+}: {
+  /** Whether Neon Auth is set up. The server knows; its env is not public. */
+  configured: boolean;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
-  const [user, setUser] = React.useState<User | null>(null);
+  const [user, setUser] = React.useState<AuthUser | null>(null);
   const [loading, setLoading] = React.useState(configured);
   const [loginOpen, setLoginOpen] = React.useState(false);
   const pendingActionRef = React.useRef<(() => void | Promise<void>) | null>(
@@ -36,13 +45,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // `user` is mirrored into a ref because `requireAuth` reads it *after* an
   // await, where the state captured in its closure would be stale.
-  const userRef = React.useRef<User | null>(null);
-  const applyUser = React.useCallback((next: User | null) => {
+  const userRef = React.useRef<AuthUser | null>(null);
+  const applyUser = React.useCallback((next: AuthUser | null) => {
     userRef.current = next;
     setUser(next);
   }, []);
 
-  // Settles when the initial `getUser()` call does. `requireAuth` awaits it so
+  // Settles when the initial session fetch does. `requireAuth` awaits it so
   // a click made while the session is still in flight does not show the login
   // dialog to someone who is already signed in.
   const sessionReadyRef = React.useRef<Promise<void> | null>(null);
@@ -63,40 +72,50 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const supabase = createClient();
     let cancelled = false;
 
-    // `getUser()` reports a missing session via `error` but still rejects when
-    // the request itself fails, so settle on both paths. Without the rejection
-    // handler a flaky network left `loading` true forever and surfaced an
-    // unhandled rejection.
-    const settle = (next: User | null) => {
-      if (cancelled) return;
-      applyUser(next);
-      setLoading(false);
-    };
-
-    sessionReadyRef.current = supabase.auth.getUser().then(
-      ({ data, error }) => settle(error ? null : (data.user ?? null)),
-      () => settle(null),
-    );
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      applyUser(session?.user ?? null);
-      setLoading(false);
-      if (session?.user) {
-        setLoginOpen(false);
-        runPending();
-      }
-    });
+    // A missing session resolves empty, but a failed request rejects, so settle
+    // on both paths or a flaky network leaves `loading` true forever.
+    sessionReadyRef.current = fetchUser()
+      .catch(() => null)
+      .then((next) => {
+        if (cancelled) return;
+        applyUser(next);
+        setLoading(false);
+      });
 
     return () => {
       cancelled = true;
-      subscription.unsubscribe();
     };
-  }, [applyUser, configured, runPending]);
+  }, [applyUser, configured]);
+
+  // An emailed link opens in a new tab. When the visitor comes back to this one
+  // with the dialog still open, pick up the session and finish what they started.
+  React.useEffect(() => {
+    if (!configured || !loginOpen) return;
+    let cancelled = false;
+
+    const check = () => {
+      if (document.visibilityState !== "visible") return;
+      fetchUser().then(
+        (next) => {
+          if (cancelled || !next || userRef.current) return;
+          applyUser(next);
+          setLoginOpen(false);
+          runPending();
+        },
+        () => {},
+      );
+    };
+
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [applyUser, configured, loginOpen, runPending]);
 
   // Close login on in-app navigation or browser back/forward.
   React.useEffect(() => {
@@ -140,7 +159,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = React.useCallback(async () => {
     if (!configured) return;
-    await createClient().auth.signOut();
+    await authClient.signOut();
     applyUser(null);
   }, [applyUser, configured]);
 

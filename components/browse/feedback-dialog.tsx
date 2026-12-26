@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { FEEDBACK_COOLDOWN_DAYS } from "@/hooks/use-feedback-eligibility";
-import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 /** Same five faces as the multi-step-form's last step, scored 1–5. */
@@ -80,38 +79,35 @@ export function FeedbackDialog({
     setStatus("sending");
     setError(null);
 
-    // The policy requires auth.uid() = user_id, so a missing user is a
-    // refused insert, not an anonymous one.
     if (!configured || !user) {
       setStatus("error");
       setError("Sign in to send feedback.");
       return;
     }
 
-    const { error: insertError } = await createClient()
-      .from("feedback")
-      .insert({
-        user_id: user.id,
+    const res = await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         rating,
         comment: trimmed.slice(0, 2000),
-        path: window.location.pathname,
-      });
+        path: window.location.pathname.slice(0, 500),
+      }),
+    }).catch(() => null);
 
-    if (insertError) {
-      if (insertError.message.includes("feedback_rate_limited")) {
-        const next = new Date();
-        next.setDate(next.getDate() + FEEDBACK_COOLDOWN_DAYS);
-        setNextAllowedAt(next);
-        setStatus("idle");
-        onSubmitted?.();
-        return;
-      }
+    if (res?.status === 429) {
+      const next = new Date();
+      next.setDate(next.getDate() + FEEDBACK_COOLDOWN_DAYS);
+      setNextAllowedAt(next);
+      setStatus("idle");
+      onSubmitted?.();
+      return;
+    }
+    if (!res?.ok) {
       setStatus("error");
-      // The message itself in development: "could not send" hides the real
-      // cause, which is usually a migration that has not been applied.
       setError(
-        process.env.NODE_ENV === "development"
-          ? insertError.message
+        res?.status === 401
+          ? "Your session has ended. Sign in again to send feedback."
           : "Could not send that. Try again in a moment.",
       );
       return;

@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { useAuth } from "@/components/auth/auth-provider";
+import { CoffeeButton } from "@/components/browse/coffee-button";
 import { useOpenPanel } from "@/components/open/open-panel-context";
 import { OpenCliBar } from "@/components/open/open-cli-bar";
 import { OpenDrawer } from "@/components/open/open-drawer";
@@ -78,6 +79,13 @@ export function OpenComponentView({
               manager={manager}
               onManagerChange={setManager}
             />
+          </div>
+        )}
+
+        {/* Sits above the install bar until the screen is wide enough for both. */}
+        {stage ? null : (
+          <div className="absolute right-[18px] bottom-20 z-20 xl:bottom-[18px]">
+            <CoffeeButton />
           </div>
         )}
       </div>

@@ -19,8 +19,8 @@ type Option = {
 };
 
 const VIEW_OPTIONS: Option[] = [
-  { value: "canvas", label: "Canvas", icon: CanvasIcon },
   { value: "grid", label: "List", icon: GridIcon },
+  { value: "canvas", label: "Canvas", icon: CanvasIcon },
 ];
 
 export function BrowseToolbar({

@@ -7,6 +7,7 @@ import { browseItems } from "@/lib/browse/items";
 import { getCopyStats } from "@/lib/browse/copy-stats";
 import { rankComponents } from "@/lib/browse/ranking";
 import { getGithubStarCount } from "@/lib/github";
+import { latestRank } from "@/lib/open/new-components";
 
 export const revalidate = 3600;
 
@@ -21,11 +22,13 @@ export default async function BrowsePage() {
   // whatever order they are handed, and the canvas centres its camera on
   // items[0], so this decides what you actually land on. Copy totals are read
   // once per `revalidate` window rather than per request.
+  // The latest release is pinned first; the stable sort keeps the ranked order
+  // for everything else.
   const items = rankComponents(
     browseItems.map((item) => ({ ...item, tags: tags[item.slug] ?? [] })),
     copyStats,
     (item) => ({ slug: item.slug, title: item.title }),
-  );
+  ).sort((a, b) => latestRank(a.slug) - latestRank(b.slug));
 
   return (
     <>

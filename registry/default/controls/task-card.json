@@ -1,0 +1,44 @@
+{
+  "dialConfig": {
+    "previewPadding": [
+      24,
+      0,
+      96,
+      4
+    ],
+    "spring": {
+      "type": "spring",
+      "visualDuration": 0.35,
+      "bounce": 0.2
+    },
+    "duration": [
+      8,
+      0.05,
+      24,
+      0.05
+    ]
+  },
+  "disabled": [],
+  "updatedAt": "2026-12-22T19:45:20.890Z",
+  "previewBackground": {
+    "light": "hsl(0 0% 100%)",
+    "dark": "hsl(225 7% 11%)"
+  },
+  "hintTop": 80,
+  "showHint": false,
+  "hintKind": "click",
+  "hintHeading": "",
+  "hintDescription": "",
+  "hintHideOnScroll": false,
+  "tags": [
+    "task",
+    "checklist",
+    "todo",
+    "progress",
+    "project management",
+    "kanban",
+    "card"
+  ],
+  "posterUrl": "https://cdn.uselayouts.com/components/task-card/poster-1b4896b2db.avif",
+  "videoUrl": "https://cdn.uselayouts.com/components/task-card/video-cc36796b07.mp4"
+}

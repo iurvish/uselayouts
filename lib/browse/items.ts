@@ -125,6 +125,17 @@ const SEEDS: Seed[] = [
   { slug: "paywall", title: "Paywall", description: "Pick your price on a detent slider.", category: "Input" },
   { slug: "slider", title: "Slider", description: "A two-sided ratio slider with springy bars.", category: "Input" },
   { slug: "bookshelf", title: "Bookshelf", description: "Pull a book off the shelf and turn its pages.", category: "Display" },
+  { slug: "graph-slider", title: "Graph Slider", description: "Scrub a line graph to read any moment.", category: "Input" },
+  { slug: "transaction-status", title: "Transaction Status", description: "A status pill that morphs from checking to safe.", category: "Display" },
+  { slug: "alert-drawer", title: "Alert Drawer", description: "A button that becomes a confirm dialog.", category: "Display" },
+  { slug: "swipe-to-favorite", title: "Swipe to Favorite", description: "Swipe a row right to star it.", category: "List" },
+  { slug: "app-profile", title: "App Profile", description: "A profile pill that expands into a bio and links.", category: "Display" },
+  { slug: "card-wallet", title: "Card Wallet", description: "A leather wallet you drag cards out of.", category: "Display" },
+  { slug: "floating-capsule-dock", title: "Floating Capsule Dock", description: "A vertical dock with gliding tooltips.", category: "Navigation" },
+  { slug: "invite-friend-card", title: "Invite Friend Card", description: "A two step invite form with email hints.", category: "Input" },
+  { slug: "task-card", title: "Task Card", description: "A task card that expands into a checklist.", category: "Display" },
+  { slug: "stretchy-button", title: "Stretchy Button", description: "An elastic button you can pull and release.", category: "Button" },
+  { slug: "wheel-date-picker", title: "Wheel Date Picker", description: "Spin month, day and year wheels.", category: "Input" },
 ];
 
 /**

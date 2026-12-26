@@ -4,26 +4,27 @@ import * as React from "react";
 
 import { useAuth } from "@/components/auth/auth-provider";
 import { copyEventSlug } from "@/lib/open/package-manager";
-import { createClient } from "@/lib/supabase/client";
 
 export type CopySource = "cli" | "code" | "manual_deps" | "mcp";
 
-function queueCopyEvent(userId: string, slug: string, source: CopySource) {
-  void createClient()
-    .from("copy_events")
-    .insert({
-      user_id: userId,
-      component_slug: slug,
-      source,
-    })
-    .then(({ error }) => {
-      if (error) console.error("copy_events insert failed", error.message);
-    });
+function queueCopyEvent(slug: string, source: CopySource) {
+  void fetch("/api/copies", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slug, source }),
+    // Survives the visitor leaving right after they copy.
+    keepalive: true,
+  }).then(
+    (res) => {
+      if (!res.ok) console.error("copy event not saved", res.status);
+    },
+    (error) => console.error("copy event not saved", error),
+  );
 }
 
 /**
  * Gate clipboard writes behind auth. Logs a copy_events row when signed in.
- * Insert is fire-and-forget so copy UI does not wait on PostgREST.
+ * Insert is fire-and-forget so copy UI does not wait on the network.
  */
 export function useGatedCopy(options?: {
   componentSlug?: string;
@@ -43,7 +44,7 @@ export function useGatedCopy(options?: {
       await navigator.clipboard.writeText(text);
 
       if (configured && user && slug) {
-        queueCopyEvent(user.id, slug, source);
+        queueCopyEvent(slug, source);
       }
 
       return true;

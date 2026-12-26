@@ -11,7 +11,7 @@ import {
   DialogPortal,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { createClient } from "@/lib/supabase/client";
+import { authClient } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
 
 const RESEND_SECONDS = 5 * 60;
@@ -297,6 +297,8 @@ export function LoginDialog() {
   const redirectTo = () =>
     `${window.location.origin}/auth/callback?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
 
+  const errorRedirectTo = () => `${window.location.origin}/browse?auth=error`;
+
   async function resolveEmailExists(trimmed: string) {
     try {
       const res = await fetch("/api/auth/email-exists", {
@@ -314,19 +316,19 @@ export function LoginDialog() {
 
   function formatAuthError(err: unknown, fallback: string) {
     const message = err instanceof Error ? err.message : fallback;
-    if (/rate limit|over_email_send_rate_limit|429/i.test(message)) {
-      return "Too many emails sent. Wait a few minutes, or raise the limit in Supabase → Authentication → Rate Limits (needs custom SMTP).";
+    if (/rate.?limit|too many|429/i.test(message)) {
+      return "Too many emails sent. Wait a few minutes and try again.";
     }
     return message || fallback;
   }
 
   async function sendOtp(trimmed: string) {
-    const supabase = createClient();
-    const { error: signError } = await supabase.auth.signInWithOtp({
+    const { error: signError } = await authClient.signIn.magicLink({
       email: trimmed,
-      options: { emailRedirectTo: redirectTo() },
+      callbackURL: redirectTo(),
+      errorCallbackURL: errorRedirectTo(),
     });
-    if (signError) throw signError;
+    if (signError) throw new Error(signError.message);
   }
 
   async function sendMagicLink(event: React.FormEvent) {
@@ -384,12 +386,12 @@ export function LoginDialog() {
     setStatus("sending");
     setError(null);
     try {
-      const supabase = createClient();
-      const { error: signError } = await supabase.auth.signInWithOAuth({
+      const { error: signError } = await authClient.signIn.social({
         provider: "google",
-        options: { redirectTo: redirectTo() },
+        callbackURL: redirectTo(),
+        errorCallbackURL: errorRedirectTo(),
       });
-      if (signError) throw signError;
+      if (signError) throw new Error(signError.message);
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Could not start Google sign-in");

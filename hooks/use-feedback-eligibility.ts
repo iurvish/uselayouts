@@ -3,7 +3,6 @@
 import * as React from "react";
 
 import { useAuth } from "@/components/auth/auth-provider";
-import { createClient } from "@/lib/supabase/client";
 
 /** Matches the database trigger on public.feedback. */
 export const FEEDBACK_COOLDOWN_DAYS = 14;
@@ -28,23 +27,24 @@ export function useFeedbackEligibility() {
     let cancelled = false;
     setCanSubmit(null);
 
-    void createClient()
-      .from("feedback")
-      .select("created_at")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .then(({ data, error }) => {
+    void fetch("/api/feedback")
+      .then(async (res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return (await res.json()) as { lastSubmittedAt: string | null };
+      })
+      .then(({ lastSubmittedAt }) => {
         if (cancelled) return;
-        // On a read failure, let them try: the trigger still holds the line.
-        if (error || !data?.length) {
+        if (!lastSubmittedAt) {
           setCanSubmit(true);
           return;
         }
-        const last = new Date(data[0]!.created_at as string);
-        const next = new Date(last);
+        const next = new Date(lastSubmittedAt);
         next.setDate(next.getDate() + FEEDBACK_COOLDOWN_DAYS);
         setCanSubmit(next <= new Date());
+      })
+      .catch(() => {
+        // On a read failure, let them try: the trigger still holds the line.
+        if (!cancelled) setCanSubmit(true);
       });
 
     return () => {

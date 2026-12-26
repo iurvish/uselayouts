@@ -1,0 +1,31 @@
+---
+title: Card Wallet
+description: An animated React wallet where you drag a card out of a leather sleeve and reveal its details with a Face ID style unlock.
+---
+
+Card Wallet shows payment cards tucked into a stitched leather sleeve. Drag one up to pull it out, unlock to reveal the balance and number, and drag it down to put it back.
+
+## Usage
+
+```tsx
+import CardWallet from "@/components/card-wallet";
+
+export default function Example() {
+  return <CardWallet />;
+}
+```
+
+## Features
+
+- Drag or tap a card to pull it out
+- Simulated Face ID unlock that reveals details
+- Keyboard support with Enter and Escape
+- Respects the reduced motion setting
+
+## Where to use it
+
+Fintech dashboards, wallet apps, loyalty cards and membership screens.
+
+## Good to know
+
+The unlock is a visual demo. It does not authenticate anyone, so protect real card data on your server.

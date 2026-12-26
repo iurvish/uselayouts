@@ -1,6 +1,6 @@
 import { after, NextResponse } from "next/server";
 
-import { createServiceClient } from "@/lib/supabase/admin";
+import { getSql } from "@/lib/db/client";
 import { hashApiKey, readBearerKey } from "@/lib/mcp/keys";
 import {
   handleRpc,
@@ -27,31 +27,36 @@ function rpcError(status: number, message: string, code = -32001) {
 
 /** Resolves the key to its owner and stamps `last_used_at` after responding. */
 async function authenticate(request: Request) {
-  const supabase = createServiceClient();
-  // Local dev without Supabase runs open, the same way requireAuth does.
-  if (!supabase) return process.env.NODE_ENV === "development" ? "dev" : null;
+  const sql = getSql();
+  // Local dev without a database runs open, the same way requireAuth does.
+  if (!sql) return process.env.NODE_ENV === "development" ? "dev" : null;
 
   const key = readBearerKey(request.headers.get("authorization"));
   if (!key) return null;
 
-  const { data } = await supabase
-    .from("api_keys")
-    .select("id, user_id")
-    .eq("key_hash", hashApiKey(key))
-    .maybeSingle();
-  if (!data) return null;
+  const [row] = await sql`
+    select id, user_id from public.api_keys where key_hash = ${hashApiKey(key)}`;
+  if (!row) return null;
 
   after(async () => {
-    await supabase
-      .from("api_keys")
-      .update({ last_used_at: new Date().toISOString() })
-      .eq("id", data.id);
+    try {
+      await sql`update public.api_keys set last_used_at = now() where id = ${row.id}`;
+    } catch (error) {
+      console.error("[mcp] last_used_at", error);
+    }
   });
-  return String(data.user_id);
+  return String(row.user_id);
 }
 
 export async function POST(request: Request) {
-  const userId = await authenticate(request);
+  let userId: string | null;
+  try {
+    userId = await authenticate(request);
+  } catch (error) {
+    // Not a 401: that would send people off to replace a key that still works.
+    console.error("[mcp]", error);
+    return rpcError(503, "Temporarily unavailable. Try again in a moment.", -32000);
+  }
   if (!userId) {
     return rpcError(
       401,

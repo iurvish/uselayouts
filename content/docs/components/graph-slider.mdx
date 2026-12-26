@@ -1,0 +1,31 @@
+---
+title: Graph Slider
+description: An animated React chart slider with a dot that follows the line as you scrub, showing the time at every point.
+---
+
+Graph Slider turns a static line chart into something you can explore. Move across the graph and a dot travels along the line with CSS offset-path, the colored area fills up to that point, and a label shows the time.
+
+## Usage
+
+```tsx
+import GraphSlider from "@/components/graph-slider";
+
+export default function Example() {
+  return <GraphSlider />;
+}
+```
+
+## Features
+
+- The dot follows the SVG path with CSS offset-path
+- Colored line and area reveal up to the pointer
+- Works with mouse and touch, and with the left and right arrow keys
+- No animation library needed, only React and SVG
+
+## Where to use it
+
+Price history, analytics dashboards, fitness or energy timelines and any card where one number changes over time.
+
+## Credits
+
+Inspired by Rauno Freiberg's Graph Slider, after an idea in the Family app.
