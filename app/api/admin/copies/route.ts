@@ -4,15 +4,14 @@ import { assertDevOnly } from "@/lib/admin/guard";
 import { listComponents } from "@/lib/admin/components-fs";
 import { browseUploadedMedia } from "@/lib/browse/items";
 import { DATES, latestBatch } from "@/lib/browse/ranking";
-import { getComponentCopyStats } from "@/lib/supabase/admin";
+import { getComponentCopyStats } from "@/lib/db/components";
 
 /**
  * How each component is actually doing, ranked by copies.
  *
  * Dev-only like the rest of the admin component tools, because it reads the
  * registry off the filesystem to pair every component with its media and MDX
- * state. The counts themselves come from Supabase, so they are real production
- * numbers even when read locally.
+ * state. The counts come from whichever Neon branch .env.local points at.
  */
 export async function GET() {
   try {

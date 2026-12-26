@@ -1,8 +1,8 @@
-import { createServiceClient } from "@/lib/supabase/admin";
+import { getSql } from "@/lib/db/client";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
-/** Reads bypass RLS through the service role, so never cache this. */
+/** Everyone's feedback, straight from the database: never cache this. */
 export const dynamic = "force-dynamic";
 
 type FeedbackRow = {
@@ -41,19 +41,26 @@ async function loadFeedback(): Promise<{
   rows: FeedbackRow[];
   error: string | null;
 }> {
-  const supabase = createServiceClient();
-  if (!supabase) {
-    return { rows: [], error: "SUPABASE_SERVICE_ROLE_KEY is not set." };
+  const sql = getSql();
+  if (!sql) return { rows: [], error: "DATABASE_URL is not set." };
+
+  try {
+    const rows = await sql`
+      select id, user_id, rating, comment, path, created_at
+      from public.feedback order by created_at desc limit 200`;
+    return {
+      rows: rows.map((row) => ({
+        ...row,
+        created_at: new Date(row.created_at).toISOString(),
+      })) as FeedbackRow[],
+      error: null,
+    };
+  } catch (error) {
+    return {
+      rows: [],
+      error: error instanceof Error ? error.message : "Could not load feedback.",
+    };
   }
-
-  const { data, error } = await supabase
-    .from("feedback")
-    .select("id, user_id, rating, comment, path, created_at")
-    .order("created_at", { ascending: false })
-    .limit(200);
-
-  if (error) return { rows: [], error: error.message };
-  return { rows: (data ?? []) as FeedbackRow[], error: null };
 }
 
 export default async function AdminFeedbackPage() {

@@ -210,7 +210,7 @@ export default function AdminCopiesPage() {
             <p className="max-w-md text-sm text-muted-foreground">
               Copies are logged against a signed-in user. Either nobody has
               copied anything yet, or this environment is not pointed at the
-              Supabase project that holds the counts.
+              Neon branch that holds the counts.
             </p>
           </CardContent>
         </Card>
