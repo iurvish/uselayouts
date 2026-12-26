@@ -1,6 +1,7 @@
 #!/usr/bin/env npx tsx
 /**
- * One-time copy of users, copy events, components and feedback from Supabase.
+ * One-time copy of users, copy events, components, feedback and MCP keys from
+ * Supabase.
  * Reads Supabase, never writes to it. Safe to re-run: existing rows are kept,
  * so a second run picks up only what arrived since the first.
  *
@@ -99,9 +100,10 @@ const text = (value: unknown) => (typeof value === "string" ? value : "");
 const events = await table("copy_events");
 const feedback = await table("feedback");
 const components = await table("components");
+const apiKeys = await table("api_keys");
 const allUsers = await users();
 
-const active = new Set([...events, ...feedback].map((row) => row.user_id));
+const active = new Set([...events, ...feedback, ...apiKeys].map((row) => row.user_id));
 // Addresses nobody ever confirmed. Importing them would block a later Google
 // sign-in with the same email, and they own no data.
 const abandoned = allUsers.filter(
@@ -177,6 +179,7 @@ try {
     components,
     copy_events: events.map(remap),
     feedback: feedback.map(remap),
+    api_keys: apiKeys.map(remap),
   };
   for (const [name, rows] of Object.entries(data)) {
     await client.query(
@@ -220,14 +223,17 @@ try {
     ],
   ];
   for (const [name, rows] of Object.entries(data)) {
-    // Components are edited after the move, so only their presence is checked.
-    const same = name === "components" ? "" : "and to_jsonb(t) = to_jsonb(s)";
+    // Components are edited after the move, and a key can be regenerated or used,
+    // so for those only presence is checked.
+    const on = name === "api_keys" ? "t.user_id = s.user_id" : "t.id = s.id";
+    const same =
+      name === "components" || name === "api_keys" ? "" : "and to_jsonb(t) = to_jsonb(s)";
     checks.push([
       name,
       rows.length,
       await count(
         `select count(*) n from jsonb_populate_recordset(null::public.${name}, $1::jsonb) s
-         join public.${name} t on t.id = s.id ${same}`,
+         join public.${name} t on ${on} ${same}`,
         [JSON.stringify(rows)],
       ),
     ]);
