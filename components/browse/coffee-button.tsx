@@ -2,7 +2,12 @@ import { cn } from "@/lib/utils";
 
 const COFFEE_URL = "https://buymeacoffee.com/iurvish";
 
+/** Hidden for now. Set to true to bring the badge back on browse and open pages. */
+const SHOW_COFFEE_BUTTON: boolean = false;
+
 export function CoffeeButton() {
+  if (!SHOW_COFFEE_BUTTON) return null;
+
   return (
     <a
       href={COFFEE_URL}
