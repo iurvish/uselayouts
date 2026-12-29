@@ -5,7 +5,7 @@ import * as React from "react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { copyEventSlug } from "@/lib/open/package-manager";
 
-export type CopySource = "cli" | "code" | "manual_deps";
+export type CopySource = "cli" | "code" | "manual_deps" | "mcp";
 
 function queueCopyEvent(slug: string, source: CopySource) {
   void fetch("/api/copies", {
